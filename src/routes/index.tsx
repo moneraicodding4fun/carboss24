@@ -122,7 +122,7 @@ function Hero() {
               className="pulse-red group inline-flex items-center justify-center gap-3 rounded-md bg-[var(--gradient-red)] px-6 py-4 text-base font-bold tracking-wide text-primary-foreground shadow-[var(--shadow-red-lg)] transition-transform hover:scale-[1.02]"
             >
               <Phone className="h-5 w-5" />
-              <span>WEZWIJ POMOC 24/7<br />{PHONE}</span>
+              <span>WEZWIJ POMOC 24/7<br /><br /></span>
             </a>
             <a
               href="#kontakt"
