@@ -4,6 +4,7 @@ import {
   Zap, Banknote, Layers, Calendar, ArrowRight, Navigation,
 } from "lucide-react";
 import heroTow from "@/assets/hero-tow.jpg";
+import carBossLogo from "@/assets/carbosslogo.png.asset.json";
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
 import gallery3 from "@/assets/gallery-3.jpg";
@@ -44,12 +45,7 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-[var(--gradient-red)] shadow-[var(--shadow-red)]">
-            <Wrench className="h-5 w-5 text-primary-foreground" />
-          </span>
-          <span className="font-display text-lg font-bold tracking-tight">
-            CarBoss <span className="text-muted-foreground font-medium">Tomaszewski</span>
-          </span>
+          <img src={carBossLogo.url} alt="CarBoss" className="h-10 w-auto" />
         </a>
         <nav className="hidden items-center gap-8 lg:flex">
           {[
