@@ -5,10 +5,10 @@ import {
 } from "lucide-react";
 import heroTow from "@/assets/hero-tow.jpg";
 import carBossLogo from "@/assets/carbosslogo.png.asset.json";
-import gallery1 from "@/assets/gallery-1.jpg";
-import gallery2 from "@/assets/gallery-2.jpg";
-import gallery3 from "@/assets/gallery-3.jpg";
-import gallery4 from "@/assets/gallery-4.jpg";
+import gallery1 from "@/assets/cb1.jpg.asset.json";
+import gallery2 from "@/assets/cb2.jpg.asset.json";
+import gallery3 from "@/assets/cb3.jpg.asset.json";
+import gallery4 from "@/assets/cb4.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
