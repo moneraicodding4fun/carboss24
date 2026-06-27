@@ -268,10 +268,10 @@ function Why() {
 
 function Gallery() {
   const images = [
-    { src: gallery1, alt: "Laweta CarBoss na trasie", className: "md:col-span-2 md:row-span-2 aspect-square md:aspect-auto" },
-    { src: gallery2, alt: "Warsztat — naprawa silnika", className: "aspect-square" },
-    { src: gallery3, alt: "Wulkanizacja i wyważanie kół", className: "aspect-square" },
-    { src: gallery4, alt: "Aluminiowa przyczepa do transportu pojazdów", className: "md:col-span-2 aspect-[2/1] md:aspect-[2/1]" },
+    { src: gallery1.url, alt: "Laweta CarBoss z transportowanym busem", className: "md:col-span-2 md:row-span-2 aspect-square md:aspect-auto" },
+    { src: gallery2.url, alt: "Transport samochodu osobowego na lawecie", className: "aspect-square" },
+    { src: gallery3.url, alt: "Pomoc drogowa CarBoss nocą", className: "aspect-square" },
+    { src: gallery4.url, alt: "CarBoss — wulkanizacja i pomoc drogowa 24/7", className: "md:col-span-2 aspect-[2/1] md:aspect-[2/1]" },
   ];
   return (
     <section className="relative border-t border-border/60 py-20 md:py-28">
