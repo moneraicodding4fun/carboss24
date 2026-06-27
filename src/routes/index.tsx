@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   Phone, Wrench, Truck, CircleDot, Star, MapPin, Clock, ShieldCheck,
   Zap, Banknote, Layers, Calendar, ArrowRight, Navigation,
@@ -302,6 +303,7 @@ function Gallery() {
 }
 
 function Contact() {
+  const [revealPhone, setRevealPhone] = useState(false);
   return (
     <section id="kontakt" className="relative border-t border-border/60 bg-surface/40 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
@@ -316,15 +318,31 @@ function Contact() {
             <p className="font-display text-2xl font-bold">Tomaszewski</p>
 
             <div className="mt-8 space-y-6">
-              <a href={TEL} className="group flex items-start gap-4 rounded-md border border-border bg-surface-elevated p-5 transition-colors hover:border-primary">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-[var(--gradient-red)] shadow-[var(--shadow-red)]">
-                  <Phone className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Telefon — 24/7</div>
-                  <div className="font-display text-2xl font-bold text-foreground transition-colors group-hover:text-primary">+48 {PHONE}</div>
-                </div>
-              </a>
+              {revealPhone ? (
+                <a href={TEL} className="group flex items-start gap-4 rounded-md border border-border bg-surface-elevated p-5 transition-colors hover:border-primary">
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-[var(--gradient-red)] shadow-[var(--shadow-red)]">
+                    <Phone className="h-6 w-6 text-primary-foreground" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Telefon — 24/7</div>
+                    <div className="font-display text-2xl font-bold text-foreground transition-colors group-hover:text-primary">+48 {PHONE}</div>
+                  </div>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setRevealPhone(true)}
+                  className="group flex w-full items-start gap-4 rounded-md border border-border bg-surface-elevated p-5 text-left transition-colors hover:border-primary"
+                >
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-[var(--gradient-red)] shadow-[var(--shadow-red)]">
+                    <Phone className="h-6 w-6 text-primary-foreground" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Telefon — 24/7</div>
+                    <div className="font-display text-2xl font-bold text-foreground transition-colors group-hover:text-primary">Odkryj numer</div>
+                  </div>
+                </button>
+              )}
 
               <div className="flex items-start gap-4 p-1">
                 <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md border border-border bg-surface-elevated">
@@ -397,12 +415,7 @@ function Footer() {
   return (
     <footer className="border-t border-border bg-background py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground md:flex-row md:px-8">
-        <div className="flex items-center gap-2">
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-[var(--gradient-red)]">
-            <Wrench className="h-3.5 w-3.5 text-primary-foreground" />
-          </span>
-          <span className="font-display font-bold text-foreground">CarBoss Tomaszewski</span>
-        </div>
+        <img src={carBossLogo.url} alt="CarBoss" className="h-10 w-auto" />
         <div>© {new Date().getFullYear()} Pomoc Drogowa CarBoss — Cychry, Polska. Wszelkie prawa zastrzeżone.</div>
       </div>
     </footer>
