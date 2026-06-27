@@ -268,10 +268,10 @@ function Why() {
 
 function Gallery() {
   const images = [
-    { src: gallery1.url, alt: "Laweta CarBoss z transportowanym busem", className: "md:col-span-2 md:row-span-2 aspect-square md:aspect-auto" },
-    { src: gallery2.url, alt: "Transport samochodu osobowego na lawecie", className: "aspect-square" },
-    { src: gallery3.url, alt: "Pomoc drogowa CarBoss nocą", className: "aspect-square" },
-    { src: gallery4.url, alt: "CarBoss — wulkanizacja i pomoc drogowa 24/7", className: "md:col-span-2 aspect-[2/1] md:aspect-[2/1]" },
+    { src: gallery1.url, alt: "Laweta CarBoss z transportowanym busem", className: "md:col-span-2 md:row-span-2 aspect-square md:aspect-auto", fit: "contain" as const },
+    { src: gallery2.url, alt: "Transport samochodu osobowego na lawecie", className: "aspect-square", fit: "contain" as const },
+    { src: gallery3.url, alt: "Pomoc drogowa CarBoss nocą", className: "aspect-square", fit: "contain" as const },
+    { src: gallery4.url, alt: "Laweta CarBoss z transportowanym busem Mercedes", className: "md:col-span-2 aspect-[2/1] md:aspect-[2/1]", fit: "cover" as const },
   ];
   return (
     <section className="relative border-t border-border/60 py-20 md:py-28">
@@ -282,15 +282,15 @@ function Gallery() {
           <p className="mt-4 text-muted-foreground">Profesjonalny sprzęt, którym jeździmy do Ciebie — i miejsce, w którym naprawiamy Twoje auto.</p>
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {images.map(({ src, alt, className }) => (
-            <div key={src} className={`group relative overflow-hidden rounded-lg border border-border ${className}`}>
+          {images.map(({ src, alt, className, fit }) => (
+            <div key={src} className={`group relative overflow-hidden rounded-lg border border-border bg-surface ${className}`}>
               <img
                 src={src}
                 alt={alt}
                 width={1024}
                 height={1024}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className={`h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-105`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60" />
             </div>
