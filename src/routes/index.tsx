@@ -1,15 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Phone, Wrench, Truck, CircleDot, Star, MapPin, Clock, ShieldCheck,
-  Zap, Banknote, Layers, Calendar, ArrowRight, Navigation,
+  Zap, Banknote, Layers, Calendar, ArrowRight, Navigation, ChevronLeft, ChevronRight, X,
 } from "lucide-react";
 import heroTow from "@/assets/hero-tow.jpg";
 import carBossLogo from "@/assets/carbosslogoo.png.asset.json";
-import gallery1 from "@/assets/cb1.jpg.asset.json";
-import gallery2 from "@/assets/cb2.jpg.asset.json";
-import gallery3 from "@/assets/cb3.jpg.asset.json";
-import gallery4 from "@/assets/cb4.jpg.asset.json";
+import z1 from "@/assets/z1.jpg.asset.json";
+import z2 from "@/assets/z2.jpg.asset.json";
+import z3 from "@/assets/z3.jpg.asset.json";
+import z4 from "@/assets/z4.jpg.asset.json";
+import z5 from "@/assets/z5.jpg.asset.json";
+import z6 from "@/assets/z6.jpg.asset.json";
+import z7 from "@/assets/z7.jpg.asset.json";
+import z8 from "@/assets/z8.jpg.asset.json";
+import z9 from "@/assets/z9.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -269,35 +274,120 @@ function Why() {
 
 function Gallery() {
   const images = [
-    { src: "/cb1.jpg", alt: "Laweta CarBoss z transportowanym busem", className: "md:col-span-2 md:row-span-2 aspect-square md:aspect-auto", fit: "contain" as const },
-    { src: "/cb2.jpg", alt: "Transport samochodu osobowego na lawecie", className: "aspect-square", fit: "contain" as const },
-    { src: "/cb3.jpg", alt: "Pomoc drogowa CarBoss nocą", className: "aspect-square", fit: "contain" as const },
-    { src: "/cb1-pano.jpg", alt: "Laweta CarBoss z transportowanym busem Mercedes", className: "md:col-span-2 aspect-[2/1] md:aspect-[2/1]", fit: "cover" as const },
+    { src: z1.url, alt: "Transport Ford Mondeo na lawecie CarBoss" },
+    { src: z2.url, alt: "Laweta CarBoss z Mercedesem Sprinter" },
+    { src: z3.url, alt: "Transport Forda Explorera i Kugi" },
+    { src: z4.url, alt: "Transport jachtu na lawecie" },
+    { src: z5.url, alt: "Transport łodzi żaglowej" },
+    { src: z6.url, alt: "Flota lawet CarBoss K09" },
+    { src: z7.url, alt: "Transport busa Renault Trafic" },
+    { src: z8.url, alt: "Transport Forda Transita" },
+    { src: z9.url, alt: "Transport maszyn budowlanych" },
   ];
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  const scrollBy = (dir: 1 | -1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  const next = () => setLightbox((i) => (i === null ? null : (i + 1) % images.length));
+  const prev = () => setLightbox((i) => (i === null ? null : (i - 1 + images.length) % images.length));
+
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox]);
+
   return (
     <section className="relative border-t border-border/60 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-14 max-w-2xl">
-          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Galeria</div>
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">Nasza Flota i Warsztat</h2>
-          <p className="mt-4 text-muted-foreground">Profesjonalny sprzęt, którym jeździmy do Ciebie — i miejsce, w którym naprawiamy Twoje auto.</p>
+        <div className="mb-10 flex items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Galeria</div>
+            <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">Nasza Flota i Realizacje</h2>
+            <p className="mt-4 text-muted-foreground">Przewiń galerię i kliknij zdjęcie, aby zobaczyć w pełnym rozmiarze.</p>
+          </div>
+          <div className="hidden gap-2 md:flex">
+            <button onClick={() => scrollBy(-1)} aria-label="Poprzednie" className="grid h-11 w-11 place-items-center rounded-md border border-border bg-surface transition-colors hover:border-primary hover:text-primary">
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button onClick={() => scrollBy(1)} aria-label="Następne" className="grid h-11 w-11 place-items-center rounded-md border border-border bg-surface transition-colors hover:border-primary hover:text-primary">
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {images.map(({ src, alt, className, fit }) => (
-            <div key={src} className={`group relative overflow-hidden rounded-lg border border-border bg-surface ${className}`}>
+
+        <div
+          ref={scrollerRef}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]"
+        >
+          {images.map(({ src, alt }, i) => (
+            <button
+              key={src}
+              onClick={() => setLightbox(i)}
+              className="group relative aspect-[4/3] w-[85%] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-surface sm:w-[60%] md:w-[42%] lg:w-[32%]"
+            >
               <img
                 src={src}
                 alt={alt}
-                width={1024}
-                height={1024}
                 loading="lazy"
-                className={`h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-105`}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60" />
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 text-left text-xs font-medium text-foreground/90 opacity-0 transition-opacity group-hover:opacity-100">
+                {alt}
+              </div>
+            </button>
           ))}
         </div>
       </div>
+
+      {lightbox !== null && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            aria-label="Zamknij"
+            onClick={() => setLightbox(null)}
+            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-md border border-white/20 bg-black/60 text-white hover:bg-white/10"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <button
+            aria-label="Poprzednie"
+            onClick={(e) => { e.stopPropagation(); prev(); }}
+            className="absolute left-4 grid h-12 w-12 place-items-center rounded-md border border-white/20 bg-black/60 text-white hover:bg-white/10"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          <img
+            src={images[lightbox].src}
+            alt={images[lightbox].alt}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[90vh] max-w-[90vw] rounded-lg object-contain shadow-2xl"
+          />
+          <button
+            aria-label="Następne"
+            onClick={(e) => { e.stopPropagation(); next(); }}
+            className="absolute right-4 grid h-12 w-12 place-items-center rounded-md border border-white/20 bg-black/60 text-white hover:bg-white/10"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-4 py-1.5 text-xs font-semibold text-white">
+            {lightbox + 1} / {images.length}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
