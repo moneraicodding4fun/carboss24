@@ -304,15 +304,15 @@ function Why() {
 
 function Gallery() {
   const images = [
-    { src: z1.url, alt: "Transport Ford Mondeo na lawecie CarBoss" },
-    { src: z2.url, alt: "Laweta CarBoss z Mercedesem Sprinter" },
-    { src: z3.url, alt: "Transport Forda Explorera i Kugi" },
-    { src: z4.url, alt: "Transport jachtu na lawecie" },
-    { src: z5.url, alt: "Transport łodzi żaglowej" },
-    { src: z6.url, alt: "Flota lawet CarBoss K09" },
-    { src: z7.url, alt: "Transport busa Renault Trafic" },
-    { src: z8.url, alt: "Transport Forda Transita" },
-    { src: z9.url, alt: "Transport maszyn budowlanych" },
+    { src: "/z1.jpg", alt: "Transport Ford Mondeo na lawecie CarBoss" },
+    { src: "/z2.jpg", alt: "Laweta CarBoss z Mercedesem Sprinter" },
+    { src: "/z3.jpg", alt: "Transport Forda Explorera i Kugi" },
+    { src: "/z4.jpg", alt: "Transport jachtu na lawecie" },
+    { src: "/z5.jpg", alt: "Transport łodzi żaglowej" },
+    { src: "/z6.jpg", alt: "Flota lawet CarBoss K09" },
+    { src: "/z7.jpg", alt: "Transport busa Renault Trafic" },
+    { src: "/z8.jpg", alt: "Transport Forda Transita" },
+    { src: "/z9.jpg", alt: "Transport maszyn budowlanych" },
   ];
   const [lightbox, setLightbox] = useState<number | null>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -535,7 +535,7 @@ function Footer() {
   return (
     <footer className="border-t border-border bg-background py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground md:flex-row md:px-8">
-        <img src={carBossLogo.url} alt="CarBoss Tomaszewski — pomoc drogowa 24/7 i warsztat w Cychrach" className="h-10 w-auto" />
+        <img src="/carbosslogoo.png" alt="CarBoss Tomaszewski – pomoc drogowa 24/7 i warsztat w Cychrach" className="h-10 w-auto" />
         <div>© {new Date().getFullYear()} Pomoc Drogowa CarBoss — Cychry, Polska. Wszelkie prawa zastrzeżone.</div>
       </div>
     </footer>
