@@ -80,7 +80,7 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 md:px-8">
         <a href="#top" className="flex items-center gap-2.5">
-          <img src={carBossLogo.url} alt="CarBoss" className="h-20 w-auto" />
+          <img src={carBossLogo.url} alt="CarBoss Tomaszewski — logo pomocy drogowej i warsztatu" className="h-20 w-auto" />
         </a>
         <nav className="hidden items-center gap-8 lg:flex">
           {[
@@ -116,6 +116,7 @@ function Hero() {
           alt="Pomoc drogowa CarBoss — laweta załadunek pojazdu"
           width={1920}
           height={1280}
+          fetchPriority="high"
           className="h-full w-full object-cover opacity-50"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
@@ -534,7 +535,7 @@ function Footer() {
   return (
     <footer className="border-t border-border bg-background py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground md:flex-row md:px-8">
-        <img src={carBossLogo.url} alt="CarBoss" className="h-10 w-auto" />
+        <img src={carBossLogo.url} alt="CarBoss Tomaszewski — pomoc drogowa 24/7 i warsztat w Cychrach" className="h-10 w-auto" />
         <div>© {new Date().getFullYear()} Pomoc Drogowa CarBoss — Cychry, Polska. Wszelkie prawa zastrzeżone.</div>
       </div>
     </footer>
