@@ -5,7 +5,7 @@ import {
   Zap, Banknote, Layers, Calendar, ArrowRight, Navigation,
 } from "lucide-react";
 import heroTow from "@/assets/hero-tow.jpg";
-import carBossLogo from "@/assets/carbosslogo.png.asset.json";
+import carBossLogo from "@/assets/carbosslogoo.png.asset.json";
 import gallery1 from "@/assets/cb1.jpg.asset.json";
 import gallery2 from "@/assets/cb2.jpg.asset.json";
 import gallery3 from "@/assets/cb3.jpg.asset.json";
