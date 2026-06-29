@@ -110,7 +110,7 @@ function Hero() {
           </h1>
 
           <p className="mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">
-            Awaria na trasie? Problem z silnikiem? Szybki dojazd w okolicy Cychry i Dębna,
+            Awaria na trasie? Problem z silnikiem? Szybki dojazd w okolicy Cychr, Dębna oraz Kostrzyna nad Odrą -
             profesjonalny warsztat oraz mobilna wulkanizacja. Pomożemy w każdej sytuacji.
           </p>
 
