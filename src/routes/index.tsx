@@ -535,7 +535,7 @@ function Footer() {
   return (
     <footer className="border-t border-border bg-background py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground md:flex-row md:px-8">
-        <img src="/carbosslogoo.png" alt="CarBoss Tomaszewski – pomoc drogowa 24/7 i warsztat w Cychrach" className="h-10 w-auto" />
+        <img src="/logoo.png" alt="CarBoss Tomaszewski – pomoc drogowa 24/7 i warsztat w Cychrach" className="h-10 w-auto" />
         <div>© {new Date().getFullYear()} Pomoc Drogowa CarBoss — Cychry, Polska. Wszelkie prawa zastrzeżone.</div>
       </div>
     </footer>
