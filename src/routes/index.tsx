@@ -66,6 +66,7 @@ function Index() {
       <Header />
       <Hero />
       <Pillars />
+      <Services />
       <Why />
       <Gallery />
       <Contact />
