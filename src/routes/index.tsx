@@ -272,6 +272,97 @@ function Pillars() {
   );
 }
 
+const SERVICES = [
+  {
+    id: "mobilna-wulkanizacja",
+    icon: CircleDot,
+    tag: "Mobilnie",
+    title: "Mobilna wulkanizacja",
+    desc: "Naprawy ogumienia i wymiana opon bez konieczności odwozu pojazdu do stacjonarnego serwisu. Docieramy na miejsce awarii z pełnym sprzętem wulkanizacyjnym.",
+    bullets: ["Naprawa przebitych opon", "Wymiana koła w trasie", "Mobilny sprzęt wulkanizacyjny", "Szybki dojazd do klienta"],
+  },
+  {
+    id: "mobilny-mechanik",
+    icon: Wrench,
+    tag: "Mobilnie",
+    title: "Mobilny mechanik",
+    desc: "Diagnostyka i drobne naprawy na miejscu awarii. Oszczędzasz czas i koszt holowania — wiele usterek likwidujemy bezpośrednio u klienta lub na drodze.",
+    bullets: ["Diagnostyka komputerowa", "Uruchamianie i drobne naprawy", "Wymiana akumulatorów", "Usługa w terenie"],
+  },
+  {
+    id: "serwis-tir",
+    icon: Truck,
+    tag: "TIR",
+    title: "Serwis mobilny TIR",
+    desc: "Pomoc drogowa i serwis dla pojazdów ciężarowych, autobusów oraz przyczep. Odpowiedni sprzęt i doświadczenie pozwalają nam obsługiwać także duże samochody dostawcze.",
+    bullets: ["Holowanie ciężarowe", "Naprawy TIR i busów", "Pomoc na trasie", "Autostrady i drogi krajowe"],
+  },
+  {
+    id: "autostrady",
+    icon: Navigation,
+    tag: "Autostrady",
+    title: "Obsługujemy autostrady",
+    desc: "Szybka reakcja na głównych polskich trasach szybkiego ruchu. Bez względu na to, gdzie staniesz — jesteśmy w zasięgu i dojedziemy możliwie najszybciej.",
+    bullets: ["Autostrada S3", "Autostrada A2", "Autostrada A12", "Autostrada A10"],
+  },
+];
+
+function Services() {
+  return (
+    <section className="relative border-t border-border/60 bg-surface/20 py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Co jeszcze robimy</div>
+            <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
+              Mobilne usługi i obsługa <span className="text-muted-foreground">dużych tras.</span>
+            </h2>
+          </div>
+          <p className="max-w-md text-muted-foreground">
+            Wulkanizacja, mechanik oraz serwis TIR w wariancie mobilnym — dojeżdżamy tam, gdzie jesteś potrzebny, również na autostradach S3, A2, A12 i A10.
+          </p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          {SERVICES.map(({ id, icon: Icon, tag, title, desc, bullets }) => (
+            <article
+              key={id}
+              id={id}
+              className="group relative overflow-hidden rounded-lg border border-border bg-surface p-8 transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-[var(--shadow-red)]"
+            >
+              <div className="absolute right-0 top-0 h-32 w-32 translate-x-12 -translate-y-12 rounded-full bg-primary/15 blur-3xl transition-opacity group-hover:opacity-100 opacity-0" />
+              <div className="relative">
+                <div className="mb-6 flex items-center justify-between">
+                  <div className="grid h-14 w-14 place-items-center rounded-md bg-[var(--gradient-red)] shadow-[var(--shadow-red)]">
+                    <Icon className="h-7 w-7 text-primary-foreground" />
+                  </div>
+                  <span className="font-display text-xs font-semibold uppercase tracking-widest text-muted-foreground">{tag}</span>
+                </div>
+                <h3 className="font-display text-2xl font-bold tracking-tight">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+                <ul className="mt-6 space-y-2.5 border-t border-border pt-6">
+                  {bullets.map(b => (
+                    <li key={b} className="flex items-center gap-2.5 text-sm">
+                      <ArrowRight className="h-3.5 w-3.5 text-primary" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={TEL}
+                  className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-glow"
+                >
+                  Zadzwoń teraz <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const WHY = [
   { icon: Zap, title: "Szybki dojazd", desc: "Gwarantujemy ekspresowy czas reakcji na każde zgłoszenie." },
   { icon: Banknote, title: "Uczciwe ceny", desc: "Jasne warunki i fachowa obsługa bez ukrytych kosztów." },
