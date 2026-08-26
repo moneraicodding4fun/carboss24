@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PomocDrogowaDebnoRouteImport } from './routes/pomoc-drogowa-debno'
 import { Route as PomocDrogowaCychryRouteImport } from './routes/pomoc-drogowa-cychry'
 import { Route as IndexRouteImport } from './routes/index'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PomocDrogowaDebnoRoute = PomocDrogowaDebnoRouteImport.update({
+  id: '/pomoc-drogowa-debno',
+  path: '/pomoc-drogowa-debno',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PomocDrogowaCychryRoute = PomocDrogowaCychryRouteImport.update({
@@ -32,30 +38,43 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
+  '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
+  '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
+  '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pomoc-drogowa-cychry' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/pomoc-drogowa-cychry'
+    | '/pomoc-drogowa-debno'
+    | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pomoc-drogowa-cychry' | '/sitemap.xml'
-  id: '__root__' | '/' | '/pomoc-drogowa-cychry' | '/sitemap.xml'
+  to: '/' | '/pomoc-drogowa-cychry' | '/pomoc-drogowa-debno' | '/sitemap.xml'
+  id:
+    | '__root__'
+    | '/'
+    | '/pomoc-drogowa-cychry'
+    | '/pomoc-drogowa-debno'
+    | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PomocDrogowaCychryRoute: typeof PomocDrogowaCychryRoute
+  PomocDrogowaDebnoRoute: typeof PomocDrogowaDebnoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
@@ -66,6 +85,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-debno': {
+      id: '/pomoc-drogowa-debno'
+      path: '/pomoc-drogowa-debno'
+      fullPath: '/pomoc-drogowa-debno'
+      preLoaderRoute: typeof PomocDrogowaDebnoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pomoc-drogowa-cychry': {
@@ -88,6 +114,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PomocDrogowaCychryRoute: PomocDrogowaCychryRoute,
+  PomocDrogowaDebnoRoute: PomocDrogowaDebnoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
