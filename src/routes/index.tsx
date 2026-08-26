@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LOCAL_AREAS } from "@/lib/local-seo";
+
 import { useState, useRef, useEffect } from "react";
 import {
   Phone, Wrench, Truck, CircleDot, Star, MapPin, Clock, ShieldCheck,
@@ -623,7 +625,36 @@ function Contact() {
   );
 }
 
+function AreaLinks() {
+  return (
+    <section className="border-t border-border/60 py-16 md:py-20">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <div className="mb-8 max-w-2xl">
+          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Obszar działania</div>
+          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Gdzie dojeżdżamy</h2>
+          <p className="mt-4 text-muted-foreground">
+            Sprawdź szczegóły usług w swojej okolicy — pomoc drogowa, warsztat i wulkanizacja 24/7.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {LOCAL_AREAS.map((a) => (
+            <Link
+              key={a.slug}
+              to={`/${a.slug}` as string}
+              className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-surface px-5 py-5 text-sm font-semibold transition-all hover:-translate-y-1 hover:border-primary/60 hover:text-primary hover:shadow-[var(--shadow-red)]"
+            >
+              <span>Pomoc drogowa {a.city}</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
+
   return (
     <footer className="border-t border-border bg-background py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground md:flex-row md:px-8">

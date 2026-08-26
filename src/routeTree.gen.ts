@@ -10,6 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PomocDrogowaKostrzynNadOdraRouteImport } from './routes/pomoc-drogowa-kostrzyn-nad-odra'
+import { Route as PomocDrogowaDebnoRouteImport } from './routes/pomoc-drogowa-debno'
+import { Route as PomocDrogowaCychryRouteImport } from './routes/pomoc-drogowa-cychry'
+import { Route as PomocDrogowaAutostradaS3RouteImport } from './routes/pomoc-drogowa-autostrada-s3'
 import { Route as IndexRouteImport } from './routes/index'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -17,6 +21,28 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PomocDrogowaKostrzynNadOdraRoute =
+  PomocDrogowaKostrzynNadOdraRouteImport.update({
+    id: '/pomoc-drogowa-kostrzyn-nad-odra',
+    path: '/pomoc-drogowa-kostrzyn-nad-odra',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PomocDrogowaDebnoRoute = PomocDrogowaDebnoRouteImport.update({
+  id: '/pomoc-drogowa-debno',
+  path: '/pomoc-drogowa-debno',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PomocDrogowaCychryRoute = PomocDrogowaCychryRouteImport.update({
+  id: '/pomoc-drogowa-cychry',
+  path: '/pomoc-drogowa-cychry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PomocDrogowaAutostradaS3Route =
+  PomocDrogowaAutostradaS3RouteImport.update({
+    id: '/pomoc-drogowa-autostrada-s3',
+    path: '/pomoc-drogowa-autostrada-s3',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -25,27 +51,62 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
+  '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
+  '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
+  '/pomoc-drogowa-kostrzyn-nad-odra': typeof PomocDrogowaKostrzynNadOdraRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
+  '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
+  '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
+  '/pomoc-drogowa-kostrzyn-nad-odra': typeof PomocDrogowaKostrzynNadOdraRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
+  '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
+  '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
+  '/pomoc-drogowa-kostrzyn-nad-odra': typeof PomocDrogowaKostrzynNadOdraRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/pomoc-drogowa-autostrada-s3'
+    | '/pomoc-drogowa-cychry'
+    | '/pomoc-drogowa-debno'
+    | '/pomoc-drogowa-kostrzyn-nad-odra'
+    | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml'
-  id: '__root__' | '/' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/pomoc-drogowa-autostrada-s3'
+    | '/pomoc-drogowa-cychry'
+    | '/pomoc-drogowa-debno'
+    | '/pomoc-drogowa-kostrzyn-nad-odra'
+    | '/sitemap.xml'
+  id:
+    | '__root__'
+    | '/'
+    | '/pomoc-drogowa-autostrada-s3'
+    | '/pomoc-drogowa-cychry'
+    | '/pomoc-drogowa-debno'
+    | '/pomoc-drogowa-kostrzyn-nad-odra'
+    | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PomocDrogowaAutostradaS3Route: typeof PomocDrogowaAutostradaS3Route
+  PomocDrogowaCychryRoute: typeof PomocDrogowaCychryRoute
+  PomocDrogowaDebnoRoute: typeof PomocDrogowaDebnoRoute
+  PomocDrogowaKostrzynNadOdraRoute: typeof PomocDrogowaKostrzynNadOdraRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
@@ -56,6 +117,34 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-kostrzyn-nad-odra': {
+      id: '/pomoc-drogowa-kostrzyn-nad-odra'
+      path: '/pomoc-drogowa-kostrzyn-nad-odra'
+      fullPath: '/pomoc-drogowa-kostrzyn-nad-odra'
+      preLoaderRoute: typeof PomocDrogowaKostrzynNadOdraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-debno': {
+      id: '/pomoc-drogowa-debno'
+      path: '/pomoc-drogowa-debno'
+      fullPath: '/pomoc-drogowa-debno'
+      preLoaderRoute: typeof PomocDrogowaDebnoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-cychry': {
+      id: '/pomoc-drogowa-cychry'
+      path: '/pomoc-drogowa-cychry'
+      fullPath: '/pomoc-drogowa-cychry'
+      preLoaderRoute: typeof PomocDrogowaCychryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-autostrada-s3': {
+      id: '/pomoc-drogowa-autostrada-s3'
+      path: '/pomoc-drogowa-autostrada-s3'
+      fullPath: '/pomoc-drogowa-autostrada-s3'
+      preLoaderRoute: typeof PomocDrogowaAutostradaS3RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,6 +159,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PomocDrogowaAutostradaS3Route: PomocDrogowaAutostradaS3Route,
+  PomocDrogowaCychryRoute: PomocDrogowaCychryRoute,
+  PomocDrogowaDebnoRoute: PomocDrogowaDebnoRoute,
+  PomocDrogowaKostrzynNadOdraRoute: PomocDrogowaKostrzynNadOdraRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
