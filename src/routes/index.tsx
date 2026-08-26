@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LOCAL_AREAS } from "@/lib/local-seo";
+
 import { useState, useRef, useEffect } from "react";
 import {
   Phone, Wrench, Truck, CircleDot, Star, MapPin, Clock, ShieldCheck,
