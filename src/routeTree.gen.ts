@@ -13,6 +13,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PomocDrogowaKostrzynNadOdraRouteImport } from './routes/pomoc-drogowa-kostrzyn-nad-odra'
 import { Route as PomocDrogowaDebnoRouteImport } from './routes/pomoc-drogowa-debno'
 import { Route as PomocDrogowaCychryRouteImport } from './routes/pomoc-drogowa-cychry'
+import { Route as PomocDrogowaAutostradaS3RouteImport } from './routes/pomoc-drogowa-autostrada-s3'
 import { Route as IndexRouteImport } from './routes/index'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -36,6 +37,12 @@ const PomocDrogowaCychryRoute = PomocDrogowaCychryRouteImport.update({
   path: '/pomoc-drogowa-cychry',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PomocDrogowaAutostradaS3Route =
+  PomocDrogowaAutostradaS3RouteImport.update({
+    id: '/pomoc-drogowa-autostrada-s3',
+    path: '/pomoc-drogowa-autostrada-s3',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -44,6 +51,7 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
   '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
   '/pomoc-drogowa-kostrzyn-nad-odra': typeof PomocDrogowaKostrzynNadOdraRoute
@@ -51,6 +59,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
   '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
   '/pomoc-drogowa-kostrzyn-nad-odra': typeof PomocDrogowaKostrzynNadOdraRoute
@@ -59,6 +68,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
   '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
   '/pomoc-drogowa-kostrzyn-nad-odra': typeof PomocDrogowaKostrzynNadOdraRoute
@@ -68,6 +78,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/pomoc-drogowa-autostrada-s3'
     | '/pomoc-drogowa-cychry'
     | '/pomoc-drogowa-debno'
     | '/pomoc-drogowa-kostrzyn-nad-odra'
@@ -75,6 +86,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/pomoc-drogowa-autostrada-s3'
     | '/pomoc-drogowa-cychry'
     | '/pomoc-drogowa-debno'
     | '/pomoc-drogowa-kostrzyn-nad-odra'
@@ -82,6 +94,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/pomoc-drogowa-autostrada-s3'
     | '/pomoc-drogowa-cychry'
     | '/pomoc-drogowa-debno'
     | '/pomoc-drogowa-kostrzyn-nad-odra'
@@ -90,6 +103,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PomocDrogowaAutostradaS3Route: typeof PomocDrogowaAutostradaS3Route
   PomocDrogowaCychryRoute: typeof PomocDrogowaCychryRoute
   PomocDrogowaDebnoRoute: typeof PomocDrogowaDebnoRoute
   PomocDrogowaKostrzynNadOdraRoute: typeof PomocDrogowaKostrzynNadOdraRoute
@@ -126,6 +140,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PomocDrogowaCychryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pomoc-drogowa-autostrada-s3': {
+      id: '/pomoc-drogowa-autostrada-s3'
+      path: '/pomoc-drogowa-autostrada-s3'
+      fullPath: '/pomoc-drogowa-autostrada-s3'
+      preLoaderRoute: typeof PomocDrogowaAutostradaS3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -138,6 +159,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PomocDrogowaAutostradaS3Route: PomocDrogowaAutostradaS3Route,
   PomocDrogowaCychryRoute: PomocDrogowaCychryRoute,
   PomocDrogowaDebnoRoute: PomocDrogowaDebnoRoute,
   PomocDrogowaKostrzynNadOdraRoute: PomocDrogowaKostrzynNadOdraRoute,
