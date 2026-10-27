@@ -39,214 +39,89 @@ export function LocalAreaPage({ slug }: { slug: string }) {
               Strona główna
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-foreground">{area.city}</span>
+            <span className="text-foreground font-medium">{area?.name}</span>
           </nav>
-
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/40 bg-muted/40 px-4 py-2">
-            <Navigation className="h-3 w-3 text-red-500" aria-hidden="true" />
-            <span className="text-xs font-medium text-muted-foreground">{area.city}</span>
-          </div>
-
-          <h1 className="mb-4 max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">
-            {area.title}
+          
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+            Pomoc Drogowa {area?.name} — CarBoss Tomaszewski 24/7
           </h1>
-          <p className="mb-8 max-w-xl text-lg text-muted-foreground md:text-xl">
-            {area.description}
+          
+          <p className="text-lg text-muted-foreground max-w-2xl mb-8">
+            Profesjonalna, całodobowa pomoc drogowa w {area?.name}. Holowanie, uruchomienie auta, transport lawetą i wiele więcej. Szybki dojazd w ciągu 20-30 minut.
           </p>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col sm:flex-row gap-4">
             <a
               href={TEL}
-              className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-6 py-3 font-semibold text-white transition-all hover:bg-red-700 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-all hover:scale-105 w-fit"
+              aria-label="Zadzwoń teraz do CarBoss pomoc drogowa"
             >
-              <Phone className="h-5 w-5" aria-hidden="true" />
-              Zadzwoń teraz
+              <Phone className="h-5 w-5" />
+              Zadzwoń Teraz
             </a>
-            <a
-              href={`https://maps.google.com/?q=${encodeURIComponent(area.city)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-6 py-3 font-semibold transition-all hover:bg-muted"
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 rounded-lg border border-input px-6 py-3 font-semibold text-foreground transition-all hover:bg-accent w-fit"
             >
-              <MapPin className="h-5 w-5" aria-hidden="true" />
-              Mapa
-            </a>
+              <ArrowRight className="h-5 w-5" />
+              Wróć na główną
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-border/60">
-        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
-          <div className="grid gap-8 md:grid-cols-2">
-            <div>
-              <h2 className="mb-6 text-3xl font-bold tracking-tight">Dlaczego warto nas wybrać?</h2>
-              <ul className="space-y-4">
-                <li className="flex gap-4">
-                  <Clock className="h-6 w-6 shrink-0 text-red-500" aria-hidden="true" />
-                  <div>
-                    <h3 className="font-semibold">Szybki dojazd w {area.city}</h3>
-                    <p className="text-sm text-muted-foreground">Średnio 15-20 minut od zgłoszenia</p>
-                  </div>
-                </li>
-                <li className="flex gap-4">
-                  <ShieldCheck className="h-6 w-6 shrink-0 text-red-500" aria-hidden="true" />
-                  <div>
-                    <h3 className="font-semibold">Profesjonalna obsługa</h3>
-                    <p className="text-sm text-muted-foreground">Zespół certyfikowanych mechaników</p>
-                  </div>
-                </li>
-                <li className="flex gap-4">
-                  <MapPin className="h-6 w-6 shrink-0 text-red-500" aria-hidden="true" />
-                  <div>
-                    <h3 className="font-semibold">Lokalna obecność</h3>
-                    <p className="text-sm text-muted-foreground">Doskonale znamy drogi i rejon {area.city}</p>
-                  </div>
-                </li>
-              </ul>
+      <section className="border-b border-border/60 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <h2 className="text-3xl font-bold text-foreground mb-12">Nasze Usługi</h2>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-lg border border-border/60 bg-card hover:shadow-md transition-shadow">
+              <MapPin className="h-8 w-8 text-primary mb-4" />
+              <h3 className="text-xl font-semibold text-foreground mb-2">Szybki Dojazd</h3>
+              <p className="text-muted-foreground">Dojazd do {area?.name} w ciągu 20-30 minut, niezależnie od pory dnia i nocy.</p>
             </div>
-            <div className="rounded-xl border border-border/40 bg-muted/40 p-8">
-              <h3 className="mb-6 font-semibold">Kontakt</h3>
-              <div className="space-y-4">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Telefon:</p>
-                  <a href={TEL} className="text-xl font-bold text-red-600 hover:text-red-700">
-                    {PHONE}
-                  </a>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Dostępność:</p>
-                  <p className="text-lg font-semibold">24 godziny na dobę</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Rejon obsługi:</p>
-                  <p className="text-lg font-semibold">{area.city} i okolice</p>
-                </div>
-              </div>
+            
+            <div className="p-6 rounded-lg border border-border/60 bg-card hover:shadow-md transition-shadow">
+              <Clock className="h-8 w-8 text-primary mb-4" />
+              <h3 className="text-xl font-semibold text-foreground mb-2">Dostępne 24/7</h3>
+              <p className="text-muted-foreground">Całodobowa dostępność — dzwonisz w dowolnej godzinie, my jesteśmy gotowi do pomocy.</p>
+            </div>
+            
+            <div className="p-6 rounded-lg border border-border/60 bg-card hover:shadow-md transition-shadow">
+              <ShieldCheck className="h-8 w-8 text-primary mb-4" />
+              <h3 className="text-xl font-semibold text-foreground mb-2">Profesjonalizm</h3>
+              <p className="text-muted-foreground">Doświadczeni mechanicy i operatorzy lawety z certyfikatami branżowymi.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-border/60 bg-muted/40">
-        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
-          <h2 className="mb-4 text-center text-3xl font-bold tracking-tight">Usługi w {area.city}</h2>
-          <p className="mb-12 text-center text-muted-foreground">
-            Kompleksowe rozwiązania dla kierowców w rejonie {area.city}
-          </p>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-xl border border-border/40 bg-background p-6 transition-all hover:border-red-500/50 hover:shadow-lg">
-              <div className="mb-4 h-8 w-8 rounded bg-red-500/10 flex items-center justify-center">
-                <span className="text-2xl">🚗</span>
-              </div>
-              <h3 className="mb-2 font-semibold">Holowanie</h3>
-              <p className="text-sm text-muted-foreground">
-                Szybkie holowanie i transport w rejonie {area.city} i autostrad
-              </p>
-            </div>
-            <div className="rounded-xl border border-border/40 bg-background p-6 transition-all hover:border-red-500/50 hover:shadow-lg">
-              <div className="mb-4 h-8 w-8 rounded bg-red-500/10 flex items-center justify-center">
-                <span className="text-2xl">🔧</span>
-              </div>
-              <h3 className="mb-2 font-semibold">Naprawa</h3>
-              <p className="text-sm text-muted-foreground">
-                Naprawy elektryczne i mechaniczne bezpośrednio na miejscu lub w warsztacie
-              </p>
-            </div>
-            <div className="rounded-xl border border-border/40 bg-background p-6 transition-all hover:border-red-500/50 hover:shadow-lg">
-              <div className="mb-4 h-8 w-8 rounded bg-red-500/10 flex items-center justify-center">
-                <span className="text-2xl">⭕</span>
-              </div>
-              <h3 className="mb-2 font-semibold">Wulkanizacja</h3>
-              <p className="text-sm text-muted-foreground">
-                Wymiana opon, naprawa kół, centowanie w dogodnym dla Ciebie miejscu
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border/60">
-        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
-          <h2 className="mb-12 text-center text-3xl font-bold tracking-tight">Inne regiony obsługi</h2>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            {others.map((otherArea) => (
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <h2 className="text-3xl font-bold text-foreground mb-12">Inne Lokalizacje</h2>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {others.map((other) => (
               <Link
-                key={otherArea.slug}
-                to={`/${otherArea.slug}`}
-                className="group rounded-xl border border-border/40 bg-background p-6 transition-all hover:border-red-500/50 hover:shadow-lg"
+                key={other.slug}
+                to={`/${other.slug}`}
+                className="p-4 rounded-lg border border-border/60 bg-card hover:bg-accent transition-colors text-center group"
               >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="font-semibold group-hover:text-red-500">{otherArea.city}</h3>
-                    <p className="text-sm text-muted-foreground">{otherArea.description}</p>
-                  </div>
-                  <ArrowRight className="h-5 w-5 text-muted-foreground transition-all group-hover:text-red-500 group-hover:translate-x-1" aria-hidden="true" />
-                </div>
+                <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                  {other.name}
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">Pomoc drogowa 24/7</p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-border/60 bg-muted/40">
-        <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-          <div className="grid gap-8 md:grid-cols-4">
-            <div>
-              <h3 className="mb-4 font-semibold">CarBoss Tomaszewski</h3>
-              <p className="text-sm text-muted-foreground">
-                Pomoc drogowa, warsztat i wulkanizacja w {area.city}
-              </p>
-            </div>
-            <div>
-              <h4 className="mb-4 font-semibold">Nawigacja</h4>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <Link to="/" className="text-muted-foreground transition-colors hover:text-foreground">
-                    Strona główna
-                  </Link>
-                </li>
-                {others.map((otherArea) => (
-                  <li key={otherArea.slug}>
-                    <Link
-                      to={`/${otherArea.slug}`}
-                      className="text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {otherArea.city}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="mb-4 font-semibold">Kontakt</h4>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <a href={TEL} className="text-muted-foreground transition-colors hover:text-foreground">
-                    {PHONE}
-                  </a>
-                </li>
-                <li>
-                  <a href="mailto:kontakt@carboss24.pl" className="text-muted-foreground transition-colors hover:text-foreground">
-                    kontakt@carboss24.pl
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="mb-4 font-semibold">Godziny pracy</h4>
-              <p className="text-sm text-muted-foreground">
-                Dostępni 24/7<br />
-Ponied. - Niedziela
-              </p>
-            </div>
-          </div>
-          <div className="border-t border-border/60 mt-8 pt-8">
-            <p className="text-center text-sm text-muted-foreground">
-              © 2025 CarBoss Tomaszewski. Wszelkie prawa zastrzeżone. Pomoc drogowa, warsztat i wulkanizacja w {area.city}.
-            </p>
-          </div>
+      <footer className="border-t border-border/60 py-8 bg-muted/50">
+        <div className="mx-auto max-w-7xl px-4 md:px-8 text-center">
+          <p className="text-sm text-muted-foreground">
+            © 2024 CarBoss Tomaszewski. Całodobowa pomoc drogowa w {area?.name}. Tel: {PHONE}
+          </p>
         </div>
       </footer>
     </div>
