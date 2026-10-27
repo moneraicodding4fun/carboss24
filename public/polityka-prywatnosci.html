@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Polityka prywatności i cookies | CarBoss Tomaszewski — Pomoc Drogowa 24/7</title>
+<meta name="description" content="Polityka prywatności i cookies serwisu wulkanizacjalaweta24.pl — informacja o administratorze danych, celach i podstawach przetwarzania, odbiorcach, okresach przechowywania oraz prawach użytkownika." />
+<meta name="robots" content="index, follow" />
+<style>
+  :root{
+    --red:#e2231a;
+    --red-dark:#b81711;
+    --ink:#0b0b0d;
+    --surface:#141418;
+    --surface-2:#1b1b21;
+    --border:rgba(255,255,255,.10);
+    --text:#e9e9ee;
+    --muted:#a2a2ad;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:#ff6a5e;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  header.topbar{
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,#101014,#0b0b0d);
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(6px);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:900px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Oswald","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:15px;color:#fff}
+  .brand span.dot{width:10px;height:10px;background:var(--red);border-radius:2px;display:inline-block}
+  .brand small{display:block;font-family:inherit;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:500}
+  .back{font-size:13px;color:var(--muted);white-space:nowrap}
+  .back:hover{color:#fff}
+
+  .hero{padding:44px 0 10px}
+  .eyebrow{
+    display:inline-block;font-family:"Oswald","Arial Narrow",Impact,sans-serif;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);
+    border:1px solid rgba(226,35,26,.45);border-radius:999px;padding:5px 12px;margin-bottom:16px;
+  }
+  h1{
+    font-family:"Oswald","Arial Narrow",Impact,sans-serif;
+    font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 14px;color:#fff;
+    text-transform:uppercase;letter-spacing:.02em;
+  }
+  h2{
+    font-family:"Oswald","Arial Narrow",Impact,sans-serif;
+    font-size:clamp(19px,3vw,24px);line-height:1.25;margin:38px 0 12px;color:#fff;
+    text-transform:uppercase;letter-spacing:.03em;
+    padding-left:14px;border-left:4px solid var(--red);
+  }
+  h3{font-size:16px;margin:22px 0 8px;color:#fff}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin:0 0 6px}
+  .lead{color:var(--muted);font-size:17px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin:18px 0 0;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+  .meta b{color:#fff;font-weight:600}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin:16px 0}
+  .card.warn{border-color:rgba(226,35,26,.45);background:linear-gradient(180deg,rgba(226,35,26,.10),rgba(226,35,26,.03))}
+  .card h3{margin-top:0}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14.5px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border:1px solid var(--border)}
+  th{background:var(--surface-2);color:#fff;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  td{background:rgba(255,255,255,.015)}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  .toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin:26px 0 8px}
+  .toc h2{margin:0 0 10px;border:0;padding:0;font-size:15px;letter-spacing:.1em}
+  .toc ol{columns:2;column-gap:28px;margin:0;padding-left:20px;font-size:14.5px}
+  @media (max-width:640px){.toc ol{columns:1}}
+
+  code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px;font-size:13.5px;color:#fff}
+  .note{font-size:13.5px;color:var(--muted)}
+  hr{border:0;border-top:1px solid var(--border);margin:34px 0}
+  footer{border-top:1px solid var(--border);margin-top:46px;padding:26px 0 40px;color:var(--muted);font-size:13.5px;background:#08080a}
+  footer a{color:var(--muted)}
+  footer a:hover{color:#fff}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px}
+@media (max-width:430px){.brand small{display:none}.topbar-inner{gap:10px}}
+  @media print{
+    body{background:#fff;color:#111;font-size:11.5pt}
+    header.topbar{position:static;background:#fff;border-color:#ddd}
+    .brand,.brand small,h1,h2,h3{color:#000}
+    .toc,.card,.meta{background:#fff;border-color:#ccc}
+    td{background:#fff}
+    a{color:#000}
+    .back{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://www.wulkanizacjalaweta24.pl/">
+      <span class="dot"></span>
+      <span>CarBoss Tomaszewski<small>Pomoc drogowa · Warsztat · Wulkanizacja</small></span>
+    </a>
+    <a class="back" href="https://www.wulkanizacjalaweta24.pl/">← Wróć na stronę</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">Dokumenty serwisu</span>
+    <h1>Polityka prywatności<br>i plików cookies</h1>
+    <p class="lead">Kto, jakie Twoje dane, w jakim celu i jak długo przetwarza — napisane prostym językiem, zgodnie z RODO oraz Prawem komunikacji elektronicznej.</p>
+    <div class="meta">
+      <div><b>Wersja:</b> 1.0</div>
+      <div><b>Obowiązuje od:</b> 27 października 2026 r.</div>
+      <div><b>Dotyczy serwisu:</b> www.wulkanizacjalaweta24.pl</div>
+      <div><b>Administrator:</b> Natan Tomaszewski, NIP 5971766701</div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Spis treści">
+    <h2>Spis treści</h2>
+    <ol>
+      <li><a href="#adm">Kto jest administratorem Twoich danych</a></li>
+      <li><a href="#def">Definicje</a></li>
+      <li><a href="#zakres">Jakie dane zbieramy i skąd je mamy</a></li>
+      <li><a href="#cele">Cele, podstawy prawne i okresy przechowywania</a></li>
+      <li><a href="#dobrowolnosc">Czy musisz podawać dane</a></li>
+      <li><a href="#odbiorcy">Kto może otrzymać Twoje dane</a></li>
+      <li><a href="#pozaeog">Przekazywanie danych poza EOG</a></li>
+      <li><a href="#cookies">Pliki cookies i technologie lokalne</a></li>
+      <li><a href="#prawa">Twoje prawa</a></li>
+      <li><a href="#bezpieczenstwo">Jak chronimy dane</a></li>
+      <li><a href="#profilowanie">Profilowanie i decyzje automatyczne</a></li>
+      <li><a href="#telefon">Rozmowy telefoniczne i korespondencja</a></li>
+      <li><a href="#zmiany">Zmiany polityki</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#zalacznik">Załącznik: klauzula informacyjna w skrócie</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="adm">§ 1. Kto jest administratorem Twoich danych</h2>
+  <p>Administratorem danych osobowych przetwarzanych w związku z korzystaniem z serwisu internetowego <strong>www.wulkanizacjalaweta24.pl</strong> (dalej: <strong>Serwis</strong>) oraz w związku z kontaktem i realizacją usług jest:</p>
+  <div class="card">
+    <h3>Natan Tomaszewski</h3>
+    <p>
+      Przedsiębiorca prowadzący jednoosobową działalność gospodarczą pod nazwą <strong>CarBoss Tomaszewski</strong><br>
+      <strong>NIP:</strong> 5971766701 &nbsp;|&nbsp; <strong>REGON:</strong> 545849992<br>
+      <strong>Adres (warsztat i miejsce świadczenia usług):</strong> ul. Słoneczna 3A, 74-404 Cychry, Polska<br>
+      <strong>Adres do korespondencji i doręczeń:</strong> ul. Słoneczna 2B/2, 74-404 Cychry, Polska<br>
+      <strong>Telefon (24/7):</strong> <a href="tel:+48789225792">+48 789 225 792</a><br>
+      <strong>E-mail:</strong> <a href="/cdn-cgi/l/email-protection#2c424d584d425843414d5f56495b5f4745024f4d5e4e435f5f6c4b414d4540024f4341"><span class="__cf_email__" data-cfemail="244a4550454a504b4945575e4153574f4d0a474556464b5757644349454d480a474b49">[email&#160;protected]</span></a>
+    </p>
+  </div>
+  <p>Administrator <strong>nie wyznaczył Inspektora Ochrony Danych (IOD)</strong> — nie ma takiego obowiązku, a przetwarzane dane nie mają charakteru, który by tego wymagał. We wszelkich sprawach dotyczących danych osobowych możesz kontaktować się bezpośrednio z Administratorem pod wskazanym wyżej numerem telefonu lub adresem e-mail.</p>
+
+  <h2 id="def">§ 2. Definicje</h2>
+  <ul>
+    <li><strong>Administrator</strong> — Natan Tomaszewski, CarBoss Tomaszewski, dane wskazane w § 1.</li>
+    <li><strong>Serwis</strong> — strona internetowa dostępna pod adresem www.wulkanizacjalaweta24.pl wraz z jej podstronami.</li>
+    <li><strong>Użytkownik</strong> — każda osoba odwiedzająca Serwis.</li>
+    <li><strong>Klient</strong> — osoba fizyczna, w tym konsument, osoba fizyczna prowadząca działalność gospodarczą, a także osoba fizyczna podejmująca czynności za osobę prawną, która zamawia usługę lub kontaktuje się z Administratorem.</li>
+    <li><strong>Dane osobowe</strong> — wszelkie informacje o zidentyfikowanej lub możliwej do zidentyfikowania osobie fizycznej.</li>
+    <li><strong>RODO</strong> — rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (ogólne rozporządzenie o ochronie danych).</li>
+    <li><strong>PKE</strong> — ustawa z dnia 12 lipca 2024 r. Prawo komunikacji elektronicznej (Dz.U. z 2024 r. poz. 1221 ze zm.), regulująca m.in. pliki cookies (art. 399 i art. 400) oraz marketing bezpośredni (art. 398).</li>
+    <li><strong>Usługa</strong> — pomoc drogowa, holowanie, mobilna wulkanizacja, mobilny mechanik, serwis warsztatowy, wulkanizacja stacjonarna, serwis TIR i inne usługi świadczone przez Administratora.</li>
+  </ul>
+
+  <h2 id="zakres">§ 3. Jakie dane zbieramy i skąd je mamy</h2>
+  <p>Charakter Serwisu jest informacyjny: <strong>Serwis nie zawiera formularza kontaktowego, nie pozwala na zakładanie konta, nie prowadzi newslettera ani sprzedaży online</strong>. Kontakt z Administratorem odbywa się wyłącznie przez telefon lub e-mail. Dlatego zbieramy tylko te dane, które są rzeczywiście potrzebne przy kontakcie oraz przy realizacji usługi.</p>
+
+  <h3>1. Dane zbierane automatycznie podczas odwiedzin Serwisu</h3>
+  <ul>
+    <li>adres IP oraz informacje o protokole i połączeniu sieciowym,</li>
+    <li>data i godzina żądania oraz odwiedzany adres strony,</li>
+    <li>typ i wersja przeglądarki, system operacyjny, typ i rozdzielczość urządzenia, język przeglądarki,</li>
+    <li>informacje o błędach technicznych, zdarzeniach bezpieczeństwa i ewentualnie informacje o stronie odsyłającej,</li>
+    <li>identyfikatory techniczne zapisywane przez dostawców zewnętrznych elementów Serwisu (patrz § 8).</li>
+  </ul>
+  <p class="note">Dane te są generowane automatycznie przez protokoły sieciowe i zapisywane w logach dostawcy hostingu. Nie służą do identyfikacji konkretnej osoby — służą do utrzymania, codziennego przeglądu, diagnozowania awarii i bezpieczeństwa Serwisu.</p>
+
+  <h3>2. Dane przekazywane dobrowolnie przy kontakcie</h3>
+  <ul>
+    <li><strong>dane identyfikacyjne:</strong> imię i nazwisko, a w przypadku firm — nazwa firmy, NIP,</li>
+    <li><strong>dane kontaktowe:</strong> numer telefonu, adres e-mail, adres,</li>
+    <li><strong>dane dotyczące sprawy:</strong> treść zapytania lub zgłoszenia, lokalizacja pojazdu (trasa, kilometr, miejscowość, współrzędne), marka, model i numer rejestracyjny pojazdu, opis awarii, oczekiwany termin,</li>
+    <li><strong>dane do dokumentacji:</strong> dane potrzebne do wystawienia faktury, dane do rozliczeń, dokumenty reklamacyjne,</li>
+    <li><strong>inne dane, które podasz sam</strong> w rozmowie telefonicznej lub w wiadomości (np. dane innej osoby — współpasażera lub posiadacza pojazdu).</li>
+  </ul>
+
+  <h3>3. Źródła danych</h3>
+  <ul>
+    <li>bezpośrednio od Ciebie — w rozmowie telefonicznej, w wiadomości e-mail, w korespondencji i przy wydaniu pojazdu do naprawy,</li>
+    <li>automatycznie — z logów serwera i urządzenia, z którego korzystasz (jak w pkt 1),</li>
+    <li>od podmiotów trzecich — gdy zgłoszenie składa ubezpieczyciel, asystor, inna firma lub osoba działająca w Twoim imieniu; wtedy źródłem danych jest ta osoba, a my informujemy na jakiej podstawie je otrzymaliśmy,</li>
+    <li>z rejestrów publicznych i Twoich publicznych danych — gdy usługa jest rozliczana z firmą i wystawienie faktury wymaga danych z rejestru (np. Białej listy podatników VAT).</li>
+  </ul>
+  <p class="note">Nie zbieramy danych szczególnych kategorii (np. o zdrowiu, światopoglądzie, orientacji) i nie wymagamy ich od Ciebie — prosimy, by nie przesyłać ich w wiadomościach.</p>
+
+  <h2 id="cele">§ 4. Cele, podstawy prawne i okresy przechowywania</h2>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr><th style="width:26%">Cel przetwarzania</th><th style="width:30%">Podstawa prawna (RODO)</th><th style="width:22%">Zakres danych</th><th style="width:22%">Okres przechowywania</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Wydanie i obsługa strony internetowej, zapewnienie jej działania i bezpieczeństwa</td>
+          <td>art. 6 ust. 1 lit. f — prawnie uzasadniony interes Administratora (utrzymanie i bezpieczeństwo Serwisu)</td>
+          <td>dane techniczne z § 3 pkt 1</td>
+          <td>do 12 miesięcy od zapisania w logach, a w przypadku zdarzeń bezpieczeństwa — do wyjaśnienia sprawy i upływu terminów dochodzenia roszczeń</td>
+        </tr>
+        <tr>
+          <td>Udzielenie odpowiedzi na zapytanie, udzielenie informacji, wstępna wycena, ustalenie terminu i zakresu usługi (w tym kontakt telefoniczny i e-mailowy)</td>
+          <td>art. 6 ust. 1 lit. b — niezbędność do podjęcia działań przed zawarciem umowy na Twoje żądanie; art. 6 ust. 1 lit. f — prawnie uzasadniony interes (obsługa bieżącej korespondencji)</td>
+          <td>dane z § 3 pkt 2</td>
+          <td>do 12 miesięcy od ostatniego kontaktu; jeśli doszło do zawarcia umowy — przez czas jej realizacji i okres wskazany niżej</td>
+        </tr>
+        <tr>
+          <td>Realizacja usługi: pomoc drogowa, holowanie, wulkanizacja, mechanika, serwis TIR — oraz rozliczenie jej i wystawienie faktury</td>
+          <td>art. 6 ust. 1 lit. b — wykonanie umowy; art. 6 ust. 1 lit. c — obowiązek prawny (podatki, rachunkowość)</td>
+          <td>dane identyfikacyjne i kontaktowe, dane pojazdu, zakres wykonany, dane do faktury</td>
+          <td>przez czas realizacji umowy, a następnie przez 5 lat licząc od końca roku podatkowego (dokumentacja podatkowa)</td>
+        </tr>
+        <tr>
+          <td>Rozpatrywanie reklamacji, zgłoszeń i roszczeń, obsługa spraw spornych, wykazanie prawidłowego wykonania usługi</td>
+          <td>art. 6 ust. 1 lit. f — prawnie uzasadniony interes (obrona przed roszczeniami i dochodzenie roszczeń); art. 6 ust. 1 lit. c — obowiązki prawne (prawa konsumenta)</td>
+          <td>dane z § 3 pkt 2, dokumentacja zdjęciowa, korespondencja, dokumenty serwisowe</td>
+          <td>do upływu terminu przedawnienia roszczeń — co do zasady 3 lata, a w przypadku roszczeń związanych z działalnością gospodarczą Administratora — 6 lat od końca roku, w którym roszczenie stało się wymagalne</td>
+        </tr>
+        <tr>
+          <td>Ustalenie, dochodzenie lub obrona przed roszczeniami, windykacja należności</td>
+          <td>art. 6 ust. 1 lit. f — prawnie uzasadniony interes Administratora</td>
+          <td>dane identyfikacyjne, kontaktowe, dane o zobowiązaniach</td>
+          <td>do upływu terminów przedawnienia (jak wyżej) i do zakończenia postępowania</td>
+        </tr>
+        <tr>
+          <td>Zapewnienie kontaktu zwrotnego w sprawach pilnych, obsługa zgłoszeń 24/7, w tym ponowne ustalenie okoliczności zdarzenia</td>
+          <td>art. 6 ust. 1 lit. b i lit. f</td>
+          <td>dane z § 3 pkt 2</td>
+          <td>jak w celu „realizacja usługi”</td>
+        </tr>
+        <tr>
+          <td>Prowadzenie ksiąg i dokumentacji, archiwizacja na potrzeby podatkowe</td>
+          <td>art. 6 ust. 1 lit. c — obowiązek prawny</td>
+          <td>dane do faktur, dane kontrahentów</td>
+          <td>5 lat od końca roku podatkowego</td>
+        </tr>
+        <tr>
+          <td>Marketing bezpośredni własnych usług wobec dotychczasowych klientów (np. informacja o przypomnieniu terminu, wyłącznie po wyrażeniu zgody lub w ramach dozwolonego kontaktu)</td>
+          <td>art. 6 ust. 1 lit. f w zw. z art. 398 PKE; w odniesieniu do kanałów, które wymagają zgody — art. 6 ust. 1 lit. a (zgoda)</td>
+          <td>dane kontaktowe</td>
+          <td>do czasu wniesienia sprzeciwu lub wycofania zgody</td>
+        </tr>
+        <tr>
+          <td>Obsługa elementów zewnętrznych w Serwisie (mapa dojazdu, czcionki) — niezbędne do ich wyświetlenia</td>
+          <td>art. 6 ust. 1 lit. f — prawnie uzasadniony interes (poprawne i estetyczne działanie strony)</td>
+          <td>adres IP, dane techniczne przeglądarki</td>
+          <td>okres wynikający z polityk dostawców wskazanych w § 8</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Jak ustalamy okresy przechowywania</h3>
+    <p>Dane przechowujemy przez okres wskazany w tabeli. Jeśli w danym czasie toczy się postępowanie reklamacyjne, podatkowe lub sądowe, okres zostaje przedłużony do jego prawomocnego zakończenia. Po upływie tego okresu dane są trwale usuwane lub anonimizowane. Krótsze okresy mają pierwszeństwo — nie przechowujemy danych „na wszelki wypadek”.</p>
+  </div>
+
+  <h2 id="dobrowolnosc">§ 5. Czy musisz podawać dane</h2>
+  <p>Podanie danych jest <strong>dobrowolne</strong>, jednak bez niektórych z nich nie możemy wykonać usługi lub odpowiedzieć na zapytanie:</p>
+  <ul>
+    <li><strong>numer telefonu</strong> — bez niego nie zorganizujemy pomocy drogowej ani nie potwierdzimy przyjazdu,</li>
+    <li><strong>lokalizacja i dane pojazdu</strong> — bez nich nie zlokalizujemy Cię na trasie i nie dobierzemy sprzętu,</li>
+    <li><strong>dane do faktury</strong> — bez nich nie wystawimy dokumentu sprzedaży, co jest obowiązkiem prawnym Administratora.</li>
+  </ul>
+  <p>Nie poniesiesz żadnych negatywnych konsekwencji z tytułu odmowy podania danych, które nie są potrzebne do realizacji usługi. W każdej chwili możesz też poprosić o kontakt wyłącznie e-mailem.</p>
+
+  <h2 id="odbiorcy">§ 6. Kto może otrzymać Twoje dane</h2>
+  <p>Twoje dane otrzymują wyłącznie podmioty, bez których nie da się zrealizować Serwisu lub usługi, oraz podmioty upoważnione z mocy prawa. Każdy z nich przetwarza dane wyłącznie w zakresie powierzonym na podstawie umowy powierzenia (art. 28 RODO).</p>
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th style="width:34%">Kategoria odbiorców</th><th style="width:36%">Przykład / rola</th><th style="width:30%">Zakres danych</th></tr></thead>
+      <tbody>
+        <tr><td>Dostawca hostingu</td><td>Vercel Inc. — utrzymanie i wyświetlanie Serwisu</td><td>dane techniczne, logi</td></tr>
+        <tr><td>Dostawca poczty elektronicznej</td><td>Google (Gmail) — obsługa skrzynki e-mail Administratora</td><td>korespondencja, dane kontaktowe</td></tr>
+        <tr><td>Dostawcy elementów zewnętrznych w Serwisie</td><td>Google Ireland Limited (czcionki), Fundacja OpenStreetMap (mapa) — § 8</td><td>adres IP, dane techniczne</td></tr>
+        <tr><td>Dostawca usług księgowych i rozliczeniowych</td><td>biuro rachunkowe, system fakturowania</td><td>dane do dokumentów sprzedaży</td></tr>
+        <tr><td>Doradcy i obsługa prawna</td><td>kancelaria prawna, doradca podatkowy, rzeczoznawca — w razie sporu lub reklamacji</td><td>dane niezbędne do sprawy</td></tr>
+        <tr><td>Ubezpieczyciel i asystor</td><td>jeśli usługa jest rozliczana z ubezpieczenia lub assistance</td><td>dane zdarzenia, dane pojazdu, zakres usługi</td></tr>
+        <tr><td>Podmioty transportowe, warsztaty partnerskie, dostawcy części</td><td>wyłącznie gdy realizacja usługi wymaga ich udziału i poinformujemy Cię o tym</td><td>dane niezbędne do realizacji</td></tr>
+        <tr><td>Dostawca usług IT i wsparcia technicznego</td><td>administracja stroną, kopie zapasowe</td><td>dane techniczne, logi</td></tr>
+        <tr><td>Banki i operatorzy płatności</td><td>rozliczenie płatności przelewem lub kartą</td><td>dane płatności</td></tr>
+        <tr><td>Organy publiczne</td><td>sądy, prokuratura, Policja, organy podatkowe, UOKiK, UODO, UKE — na podstawie przepisów prawa i w granicach żądania</td><td>zakres wynikający z żądania</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card warn">
+    <h3>Czego nie robimy</h3>
+    <p><strong>Nie sprzedajemy i nie udostępniamy Twoich danych w celach marketingowych podmiotom trzecim.</strong> Nie przekazujemy danych do brokerów danych, nie budujemy profili reklamowych i nie wykorzystujemy Twojego numeru telefonu do wysyłania niezamówionych informacji handlowych wymagających zgody (art. 398 PKE).</p>
+  </div>
+
+  <h2 id="pozaeog">§ 7. Przekazywanie danych poza EOG</h2>
+  <p>Niektórzy dostawcy wskazani w § 6 mają siedzibę poza Europejskim Obszarem Gospodarczym (EOG), w szczególności w Stanach Zjednoczonych. W takim przypadku przekazanie danych odbywa się wyłącznie na podstawie:</p>
+  <ul>
+    <li><strong>decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony</strong> (art. 45 RODO) — w szczególności w ramach <em>EU-U.S. Data Privacy Framework</em>, o ile dany dostawca jest w nim certyfikowany,</li>
+    <li><strong>standardowych klauzul umownych</strong> zatwierdzonych przez Komisję Europejską (art. 46 ust. 2 lit. c RODO), uzupełnionych — w razie potrzeby — dodatkowymi środkami technicznymi i organizacyjnymi (np. szyfrowanie danych w tranzycie i w spoczynku).</li>
+  </ul>
+  <p>Przekazanie danych do Zjednoczonego Królestwa Wielkiej Brytanii (siedziba Fundacji OpenStreetMap) odbywa się na podstawie decyzji stwierdzającej odpowiedni stopień ochrony. Zakres danych przekazywanych w związku z elementami zewnętrznymi Serwisu jest minimalny (adres IP, dane techniczne przeglądarki) — szczegóły w § 8.</p>
+  <p>Możesz uzyskać od Administratora kopię zabezpieczeń zastosowanych przy przekazywaniu danych — wystarczy napisać na adres e-mail z § 1.</p>
+
+  <h2 id="cookies">§ 8. Pliki cookies i technologie lokalne</h2>
+
+  <h3>1. Czym są pliki cookies</h3>
+  <p>Pliki cookies to niewielkie pliki tekstowe zapisywane w Twoim urządzeniu (komputerze, telefonie, tablecie) przez przeglądarkę. Podobnie działają inne technologie: <em>localStorage</em>, <em>sessionStorage</em>, pamięć podręczna przeglądarki czy identyfikatory sesji. Mogą one zapisywać informacje albo odczytywać informacje już zapisane w Twoim urządzeniu.</p>
+
+  <h3>2. Podstawa prawna i zgoda</h3>
+  <p>Zgodnie z <strong>art. 399 ustawy Prawo komunikacji elektronicznej</strong> zapisywanie informacji w urządzeniu końcowym i uzyskiwanie do nich dostępu wymaga uprzedniej, jasnej i zrozumiałej informacji o celu oraz zgody, chyba że czynność ta jest niezbędna do przesłania komunikatu w sieci albo do dostarczenia usługi, której użytkownik wyraźnie zażądał (art. 399 ust. 3 PKE). Zgoda — tam, gdzie jest wymagana — musi spełniać standard RODO (art. 400 PKE): być dobrowolna, konkretna, świadoma, jednoznaczna i łatwa do wycofania.</p>
+
+  <div class="card warn">
+    <h3>Ważna informacja o tym Serwisie</h3>
+    <p><strong>Serwis nie wykorzystuje plików cookies w celach analitycznych ani marketingowych.</strong> Nie stosujemy Google Analytics, Google Ads, Meta Pixel, Hotjar, Clarity ani podobnych narzędzi śledzących, nie prowadzimy remarketingu i nie profilujemy odwiedzających. Z tego powodu <strong>nie wyświetlamy banera zgód na cookies</strong> — nie ma na co zbierać zgody. Jeśli w przyszłości wdrożymy jakiekolwiek narzędzie analityczne lub marketingowe, najpierw opublikujemy zaktualizowaną politykę i uruchomimy mechanizm zgód (z możliwością odmowy i wycofania) zgodny z art. 399 i 400 PKE.</p>
+  </div>
+
+  <h3>3. Co dokładnie może zostać zapisane w Twoim urządzeniu</h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th style="width:24%">Element</th><th style="width:20%">Dostawca</th><th style="width:26%">Cel</th><th style="width:15%">Zakres danych</th><th style="width:15%">Podstawa</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Własne pliki cookies Administratora</td>
+          <td>Administrator</td>
+          <td>brak — Serwis nie zapisuje obecnie własnych cookies</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Czcionki internetowe (Google Fonts)</td>
+          <td>Google Ireland Limited / Google LLC</td>
+          <td>wyświetlenie strony w zaprojektowanym kroju pisma; przeglądarka pobiera plik czcionki z serwera Google, co wiąże się z przesłaniem adresu IP</td>
+          <td>adres IP, dane techniczne przeglądarki, wersja systemu</td>
+          <td>art. 6 ust. 1 lit. f RODO; brak zapisywania cookies w tym celu</td>
+        </tr>
+        <tr>
+          <td>Mapa dojazdu (osadzona mapa OpenStreetMap)</td>
+          <td>Fundacja OpenStreetMap (Wielka Brytania)</td>
+          <td>pokazanie lokalizacji warsztatu na mapie; dostawca może zapisywać w pamięci lokalnej przeglądarki informacje potrzebne do wyświetlenia i zapamiętania stanu mapy</td>
+          <td>adres IP, dane techniczne, informacja o interakcji z mapą</td>
+          <td>art. 399 ust. 3 pkt 2 PKE (niezbędne do dostarczenia żądanej funkcji) oraz art. 6 ust. 1 lit. f RODO</td>
+        </tr>
+        <tr>
+          <td>Ocena Google (statyczna informacja o ocenie 5,0)</td>
+          <td>Administrator</td>
+          <td>prezentacja oceny wystawionej w Google Maps; element nie ładuje skryptów Google i nie zapisuje cookies</td>
+          <td>—</td>
+          <td>art. 6 ust. 1 lit. f RODO</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Powyższa tabela odzwierciedla stan na dzień 27 października 2026 r. Jeżeli w Serwisie pojawią się nowe elementy zewnętrzne (np. mapa Google, osadzone wideo, wtyczki społecznościowe, system rezerwacji), tabela zostanie zaktualizowana przed ich uruchomieniem.</p>
+
+  <h3>4. Jak samodzielnie zarządzać plikami cookies</h3>
+  <p>Możesz w każdej chwili zmienić ustawienia dotyczące plików cookies w swojej przeglądarce — zablokować ich zapisywanie, usunąć już zapisane pliki albo ustawić ostrzeżenie przed ich zapisaniem. Poniżej skróty do ustawień najpopularniejszych przeglądarek:</p>
+  <ul>
+    <li>Google Chrome: <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">support.google.com/chrome/answer/95647</a></li>
+    <li>Mozilla Firefox: <a href="https://support.mozilla.org/pl/kb/ciasteczka" target="_blank" rel="noopener noreferrer">support.mozilla.org/pl/kb/ciasteczka</a></li>
+    <li>Microsoft Edge: <a href="https://support.microsoft.com/pl-pl/topic/168d7b4f-4a45-6f79-2e2f-8f9dd2b5a2b5" target="_blank" rel="noopener noreferrer">support.microsoft.com — usuwanie plików cookie w Edge</a></li>
+    <li>Safari (macOS / iOS): <a href="https://support.apple.com/pl-pl/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">support.apple.com — zarządzanie plikami cookie w Safari</a></li>
+    <li>Opera: <a href="https://help.opera.com/pl/latest/web-preferences/" target="_blank" rel="noopener noreferrer">help.opera.com — preferencje witryn</a></li>
+  </ul>
+  <p>Ograniczenie lub wyłączenie pamięci lokalnej może wpłynąć na wyświetlanie mapy dojazdu, ale nie uniemożliwi skorzystania z numeru telefonu ani z pozostałych informacji w Serwisie.</p>
+
+  <h3>5. Wtyczki społecznościowe i linki zewnętrzne</h3>
+  <p>Serwis może zawierać zwykłe linki do stron zewnętrznych (np. profilu w Google Maps). Same linki nie powodują przekazywania danych — dopiero po kliknięciu i przejściu na stronę zewnętrzną zaczną obowiązywać polityki prywatności tych serwisów. Administrator nie odpowiada za zasady przetwarzania danych stosowane przez niezależnych operatorów tych stron.</p>
+
+  <h2 id="prawa">§ 9. Twoje prawa</h2>
+  <p>W związku z przetwarzaniem Twoich danych przysługują Ci następujące prawa. Wystarczy wysłać żądanie na adres e-mail <a href="/cdn-cgi/l/email-protection#5f313e2b3e312b30323e2c253a282c3436713c3e2d3d302c2c1f38323e3633713c3032"><span class="__cf_email__" data-cfemail="036d6277626d776c6e627079667470686a2d606271616c707043646e626a6f2d606c6e">[email&#160;protected]</span></a> lub zgłosić je telefonicznie — wtedy potwierdzimy tożsamość w bezpieczny sposób i wskażemy, jak przekazać żądanie na piśmie.</p>
+  <ul>
+    <li><strong>Prawo dostępu (art. 15 RODO)</strong> — możesz dowiedzieć się, czy przetwarzamy Twoje dane, jakiego zakresu, w jakich celach i komu je przekazujemy; otrzymasz kopię danych.</li>
+    <li><strong>Prawo do sprostowania (art. 16 RODO)</strong> — poprawimy nieprawidłowe dane lub uzupełnimy niekompletne.</li>
+    <li><strong>Prawo do usunięcia (art. 17 RODO)</strong> — usuniemy dane, jeśli nie ma już podstawy do ich przetwarzania, cofnąłeś zgodę, wniósł sprzeciw albo dane są zbędne. Wyjątkiem są dane, które musimy zachować z mocy prawa (np. dokumentacja podatkowa).</li>
+    <li><strong>Prawo do ograniczenia przetwarzania (art. 18 RODO)</strong> — na czas wyjaśniania sprawy możemy „zamrozić” Twoje dane i nie wykonywać na nich innych operacji.</li>
+    <li><strong>Prawo do przenoszenia danych (art. 20 RODO)</strong> — otrzymasz dane, które nam podałeś, w ustrukturyzowanym formacie (np. CSV lub PDF), a jeśli będzie to technicznie możliwe — przekażemy je wskazanemu przez Ciebie podmiotowi.</li>
+    <li><strong>Prawo do sprzeciwu (art. 21 RODO)</strong> — możesz w każdej chwili sprzeciwić się przetwarzaniu opartemu na prawnie uzasadnionym interesie. Po skutecznym sprzeciwie zaprzestaniemy przetwarzania, chyba że wykażemy ważne prawnie uzasadnione podstawy przeważające nad Twoimi interesami lub podstawy do ustalenia, dochodzenia albo obrony roszczeń. Sprzeciw wobec marketingu bezpośredniego działa natychmiast i bezwarunkowo.</li>
+    <li><strong>Prawo do wycofania zgody (art. 7 ust. 3 RODO)</strong> — jeśli przetwarzanie odbywa się na podstawie zgody, możesz ją wycofać w każdej chwili; wycofanie nie wpływa na zgodność z prawem przetwarzania sprzed wycofania.</li>
+    <li><strong>Prawo wniesienia skargi do organu nadzorczego (art. 77 RODO)</strong> — możesz złożyć skargę do <strong>Prezesa Urzędu Ochrony Danych Osobowych</strong>, ul. Stawki 2, 00-193 Warszawa, tel. 22 531 03 00, <a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer">uodo.gov.pl</a>. Skargę możesz złożyć także do organu nadzorczego właściwego dla Twojego miejsca zamieszkania lub pracy w UE.</li>
+  </ul>
+  <div class="card">
+    <h3>Terminy realizacji</h3>
+    <p>Odpowiadamy bez zbędnej zwłoki, <strong>nie później niż w ciągu miesiąca</strong> od otrzymania żądania. Jeśli sprawa jest skomplikowana lub żądań jest wiele, termin może zostać przedłużony o kolejne dwa miesiące — poinformujemy Cię o tym wraz z uzasadnieniem. Realizacja praw jest <strong>bezpłatna</strong>; opłata może zostać pobrana wyłącznie w razie oczywiście nieuzasadnionego lub nadmiernego (powtarzającego się) żądania.</p>
+  </div>
+
+  <h2 id="bezpieczenstwo">§ 10. Jak chronimy dane</h2>
+  <ul>
+    <li>Serwis działa wyłącznie przez <strong>szyfrowane połączenie HTTPS</strong> (certyfikat SSL), z nagłówkami bezpieczeństwa (m.in. HSTS).</li>
+    <li>Dostęp do korespondencji i dokumentacji mają wyłącznie Administrator oraz osoby upoważnione, w zakresie niezbędnym do wykonania zadania, objęte obowiązkiem poufności.</li>
+    <li>Stosujemy <strong>zasadę minimalizacji</strong> — zbieramy tylko te dane, które są potrzebne do wskazanego celu, i nie przechowujemy ich dłużej, niż to konieczne.</li>
+    <li>Urządzenia i konta służbowe są zabezpieczone hasłami (w tym uwierzytelnianiem dwuskładnikowym) i aktualizowane na bieżąco; dostęp do poczty e-mail jest chroniony.</li>
+    <li>Dokumentacja papierowa i urządzenia mobilne są przechowywane w sposób uniemożliwiający dostęp osób nieupoważnionych.</li>
+    <li>W razie naruszenia bezpieczeństwa danych osobowych, które może powodować ryzyko naruszenia praw lub wolności osób, zgłaszamy je <strong>Prezesowi UODO w ciągu 72 godzin</strong> (art. 33 RODO), a gdy ryzyko jest wysokie — informujemy także osoby, których dane dotyczą (art. 34 RODO).</li>
+  </ul>
+
+  <h2 id="profilowanie">§ 11. Profilowanie i decyzje automatyczne</h2>
+  <p>Serwis <strong>nie profiluje użytkowników i nie podejmuje wobec nich decyzji w sposób zautomatyzowany</strong> (w tym opartych na zautomatyzowanym przetwarzaniu, wywołujących skutki prawne lub istotnie wpływających na osobę). Nie analizujemy Twojej aktywności w internecie, nie dopasowujemy reklam i nie tworzymy profilu konsumenckiego. Ceny i warunki usług ustalane są indywidualnie przez człowieka — w rozmowie telefonicznej lub na podstawie oględzin pojazdu.</p>
+
+  <h2 id="telefon">§ 12. Rozmowy telefoniczne i korespondencja</h2>
+  <ul>
+    <li><strong>Rozmowy nie są nagrywane.</strong> Jeśli w przyszłości wprowadzimy nagrywanie (np. w celu poprawy jakości obsługi), poinformujemy o tym na początku połączenia i uruchomimy to wyłącznie na podstawie zgody.</li>
+    <li>Dane z rozmowy i korespondencji wykorzystujemy do obsługi Twojej sprawy; treść wiadomości przechowujemy tak długo, jak wynika to z § 4.</li>
+    <li>Prosimy nie przesyłać w wiadomościach skanów dowodu osobistego ani innych dokumentów, jeśli nie jest to konieczne do realizacji usługi — w takim wypadku poinformujemy o tym osobno.</li>
+    <li>Numer telefonu podany w Serwisie pełni funkcję zgłoszeniową 24/7. Ponieważ jest to kontakt telefoniczny, jego użycie nie wymaga zgody marketingowej — dzwonisz sam, we własnej sprawie.</li>
+  </ul>
+
+  <h2 id="zmiany">§ 13. Zmiany polityki prywatności</h2>
+  <p>Politykę aktualizujemy, gdy zmieniają się przepisy prawa, zakres usług lub narzędzia wykorzystywane w Serwisie. Aktualna wersja jest zawsze dostępna pod adresem <strong>www.wulkanizacjalaweta24.pl/polityka-prywatnosci</strong>, a data wejścia w życie znajduje się na początku dokumentu. O istotnych zmianach wpływających na sposób przetwarzania danych informujemy w widoczny sposób na stronie głównej Serwisu. Zmiany nie działają wstecz — danych zebranych wcześniej nie przetwarzamy w nowy sposób bez podstawy prawnej.</p>
+
+  <h2 id="kontakt">§ 14. Kontakt</h2>
+  <p>W sprawach dotyczących danych osobowych, plików cookies oraz realizacji praw z RODO:</p>
+  <div class="card">
+    <p>
+      <strong>CarBoss Tomaszewski — Natan Tomaszewski</strong><br>
+      Telefon: <a href="tel:+48789225792">+48 789 225 792</a> (24/7)<br>
+      E-mail: <a href="/cdn-cgi/l/email-protection#c1afa0b5a0afb5aeaca0b2bba4b6b2aaa8efa2a0b3a3aeb2b281a6aca0a8adefa2aeac"><span class="__cf_email__" data-cfemail="b0ded1c4d1dec4dfddd1c3cad5c7c3dbd99ed3d1c2d2dfc3c3f0d7ddd1d9dc9ed3dfdd">[email&#160;protected]</span></a><br>
+      Adres do korespondencji: ul. Słoneczna 2B/2, 74-404 Cychry, Polska<br>
+      Adres warsztatu: ul. Słoneczna 3A, 74-404 Cychry, Polska
+    </p>
+  </div>
+
+  <h2 id="zalacznik">Załącznik. Klauzula informacyjna w skrócie</h2>
+  <p class="note">Poniższa wersja skrócona służy do umieszczenia przy formularzu, w stopce wiadomości e-mail lub w rozmowie z klientem. Jeżeli w Serwisie pojawi się formularz kontaktowy, ta klauzula powinna znaleźć się bezpośrednio przy nim.</p>
+  <div class="card">
+    <p>Administratorem Twoich danych osobowych jest <strong>Natan Tomaszewski</strong>, prowadzący działalność gospodarczą pod nazwą CarBoss Tomaszewski, ul. Słoneczna 3A, 74-404 Cychry, NIP 5971766701, e-mail: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="acc2cdd8cdc2d8c3c1cddfd6c9dbdfc7c582cfcddecec3dfdfeccbc1cdc5c082cfc3c1">[email&#160;protected]</a>, tel. +48 789 225 792. Dane przetwarzamy w celu udzielenia odpowiedzi na zapytanie i przygotowania oferty (art. 6 ust. 1 lit. b RODO), realizacji usługi i rozliczenia jej (art. 6 ust. 1 lit. b i c RODO) oraz obrony przed roszczeniami (art. 6 ust. 1 lit. f RODO). Podanie danych jest dobrowolne, ale bez numeru telefonu i informacji o pojeździe nie zrealizujemy usługi. Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, sprzeciwu oraz skargi do Prezesa UODO (ul. Stawki 2, 00-193 Warszawa). Pełna informacja: <a href="https://www.wulkanizacjalaweta24.pl/polityka-prywatnosci">www.wulkanizacjalaweta24.pl/polityka-prywatnosci</a>.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="https://www.wulkanizacjalaweta24.pl/">Strona główna</a>
+      <a href="/regulamin">Regulamin świadczenia usług</a>
+      <a href="/polityka-prywatnosci">Polityka prywatności</a>
+    </div>
+    <p>© 2026 CarBoss Tomaszewski — Natan Tomaszewski, NIP 5971766701, REGON 545849992. Pomoc drogowa, warsztat i wulkanizacja — Cychry, Dębno, Kostrzyn nad Odrą. Kontakt 24/7: <a href="tel:+48789225792">+48 789 225 792</a>.</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
