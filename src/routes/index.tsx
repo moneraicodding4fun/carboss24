@@ -342,6 +342,15 @@ function IndexComponent() {
           </div>
           <div className="border-t border-border/60 pt-8 text-center text-sm text-muted-foreground">
             <p>© 2024 CarBoss Tomaszewski. Wszystkie prawa zastrzeżone. | Pomoc drogowa, holowanie, warsztat, wulkanizacja 24/7</p>
+            <div className="mt-4 flex justify-center gap-4">
+              <Link to="/regulamin" className="hover:text-primary transition-colors">
+                Regulamin
+              </Link>
+              <span>•</span>
+              <Link to="/polityka-prywatnosci" className="hover:text-primary transition-colors">
+                Polityka Prywatności
+              </Link>
+            </div>
           </div>
         </div>
       </footer>
