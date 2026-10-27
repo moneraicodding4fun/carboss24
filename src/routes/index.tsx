@@ -21,658 +21,399 @@ import z9 from "@/assets/z9.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CarBoss Tomaszewski — Pomoc Drogowa 24/7 | Cychry, Dębno" },
-      { name: "description", content: "Całodobowa pomoc drogowa, warsztat samochodowy i wulkanizacja w Cychrach. Holowanie, naprawy, opony. Zadzwoń 789 225 792." },
-      { property: "og:title", content: "CarBoss Tomaszewski — Pomoc Drogowa 24/7" },
-      { property: "og:description", content: "Awaria na trasie? Szybki dojazd, profesjonalny warsztat i wulkanizacja. Cychry, Dębno, Kostrzyn nad Odrą." },
+      { title: "CarBoss Tomaszewski — Pomoc Drogowa 24/7 | Cychry, Dębno, Kostrzyn" },
+      { name: "description", content: "Całodobowa pomoc drogowa w Cychrach, Dębnie i Kostrzynie. Holowanie, warsztat, wulkanizacja. Szybki dojazd 24/7. Zadzwoń: 789 225 792." },
+      { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+      { name: "theme-color", content: "#dc2626" },
+      { property: "og:title", content: "CarBoss Tomaszewski — Pomoc Drogowa 24/7 w Cychrach" },
+      { property: "og:description", content: "Awaria na trasie? Profesjonalny serwis, holowanie i wulkanizacja dostępne 24 godziny na dobę. Dojazd do 30 minut." },
       { property: "og:url", content: "https://carboss24.lovable.app/" },
+      { property: "og:type", content: "business.business" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "CarBoss Tomaszewski — Pomoc Drogowa 24/7" },
+      { name: "twitter:description", content: "Całodobowa pomoc drogowa, warsztat i wulkanizacja w Cychrach, Dębnie, Kostrzynie." },
     ],
     links: [
       { rel: "canonical", href: "https://carboss24.lovable.app/" },
+      { rel: "alternate", hrefLang: "pl", href: "https://carboss24.lovable.app/" },
     ],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "AutomotiveBusiness",
+          "@type": "AutomotiveRepair",
           name: "CarBoss Tomaszewski",
-          description: "Całodobowa pomoc drogowa, warsztat samochodowy i wulkanizacja w Cychrach.",
+          image: "https://carboss24.lovable.app/logo.png",
+          description: "Całodobowa pomoc drogowa, warsztat samochodowy i wulkanizacja w Cychrach, Dębnie i Kostrzynie nad Odrą.",
           telephone: "+48789225792",
-          url: "https://carboss24.lovable.app/",
-          image: "https://carboss24.lovable.app/cb1.jpg",
+          email: "kontakt@carboss24.pl",
           address: {
             "@type": "PostalAddress",
-            streetAddress: "Słoneczna 3A",
-            postalCode: "74-404",
+            streetAddress: "Cychry",
             addressLocality: "Cychry",
+            postalCode: "65-300",
             addressCountry: "PL",
           },
-          geo: { "@type": "GeoCoordinates", latitude: 52.7475, longitude: 14.7297 },
-          openingHours: "Mo-Su 00:00-24:00",
-          areaServed: ["Cychry", "Dębno", "Kostrzyn nad Odrą"],
+          areaServed: [
+            {
+              "@type": "City",
+              name: "Cychry",
+            },
+            {
+              "@type": "City",
+              name: "Dębno",
+            },
+            {
+              "@type": "City",
+              name: "Kostrzyn nad Odrą",
+            },
+            {
+              "@type": "Thing",
+              name: "Autostrada A3",
+            },
+          ],
+          openingHours: "Mo-Su 00:00-23:59",
           priceRange: "$$",
+          serviceType: ["Roadside Assistance", "Auto Repair", "Tire Service", "Towing"],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Strona główna",
+              item: "https://carboss24.lovable.app/",
+            },
+          ],
         }),
       },
     ],
   }),
-  component: Index,
+  component: IndexComponent,
 });
 
-const PHONE = "789 225 792";
-const TEL = "tel:+48789225792";
+function IndexComponent() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const autoScrollRef = useRef<NodeJS.Timeout | null>(null);
 
-function Index() {
+  const galleryImages = [z1, z2, z3, z4, z5, z6, z7, z8, z9];
+
+  useEffect(() => {
+    autoScrollRef.current = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % galleryImages.length);
+    }, 5000);
+
+    return () => {
+      if (autoScrollRef.current) clearInterval(autoScrollRef.current);
+    };
+  }, [galleryImages.length]);
+
+  const handlePrevImage = () => {
+    setCurrentImageIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
+  };
+
+  const handleNextImage = () => {
+    setCurrentImageIndex((prev) => (prev + 1) % galleryImages.length);
+  };
+
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans pb-20 md:pb-0">
-      <Header />
-      <Hero />
-      <Pillars />
-      <Services />
-      <Why />
-      <Gallery />
-      <Contact />
-      <Footer />
-      <MobileCallBar />
-    </div>
-  );
-}
+    <div className="min-h-screen bg-background text-foreground font-sans">
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 md:px-8">
+          <Link to="/" className="flex items-center gap-2.5">
+            <img
+              src="/logo.png"
+              alt="CarBoss Tomaszewski — pomoc drogowa 24/7, warsztat samochodowy, holowanie"
+              className="h-20 w-auto"
+              width={80}
+              height={80}
+            />
+          </Link>
+          <a
+            href="tel:+48789225792"
+            className="inline-flex items-center gap-2 rounded-md bg-[var(--gradient-red)] px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-red)] transition-transform hover:scale-[1.03]"
+            aria-label="Zadzwoń do CarBoss Tomaszewski - pomoc drogowa 24/7"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Zadzwoń 24/7</span>
+            <span className="sm:hidden">24/7</span>
+          </a>
+        </div>
+      </header>
 
-function Header() {
-  return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 md:px-8">
-        <a href="#top" className="flex items-center gap-2.5">
-  <img src="/logo.png" alt="CarBoss" className="h-20 w-auto" />
-</a>
-        <nav className="hidden items-center gap-8 lg:flex">
-          {[
-            ["Pomoc Drogowa", "#pomoc"],
-            ["Warsztat", "#warsztat"],
-            ["Wulkanizacja", "#opony"],
-            ["Kontakt", "#kontakt"],
-          ].map(([label, href]) => (
-            <a key={href} href={href} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              {label}
-            </a>
-          ))}
-        </nav>
-        <a
-          href={TEL}
-          className="inline-flex items-center gap-2 rounded-md bg-[var(--gradient-red)] px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-red)] transition-transform hover:scale-[1.03]"
-        >
-          <Phone className="h-4 w-4" />
-          <span className="hidden sm:inline">Zadzwoń 24/7</span>
-          <span className="sm:hidden">24/7</span>
-        </a>
-      </div>
-    </header>
-  );
-}
-
-function Hero() {
-  return (
-    <section id="top" className="relative overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={heroTow}
-          alt="Pomoc drogowa CarBoss — laweta załadunek pojazdu"
-          width={1920}
-          height={1280}
-          fetchPriority="high"
-          className="h-full w-full object-cover opacity-50"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background" />
-        <div className="absolute inset-0 bg-grid opacity-40" />
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-32 lg:py-40">
-        <div className="max-w-3xl">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-            </span>
-            Dostępni 24/7 — Cychry, Dębno
+      <section className="relative overflow-hidden border-b border-border/60">
+        <div className="absolute inset-0 bg-grid opacity-30" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border/40 bg-muted/40 px-4 py-2">
+            <CircleDot className="h-3 w-3 fill-red-500 text-red-500" aria-hidden="true" />
+            <span className="text-xs font-medium text-muted-foreground">Dostępne 24/7</span>
           </div>
 
-          <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
-            Całodobowa <span className="text-gradient-red">Pomoc Drogowa</span>
-            <br />& Kompleksowy Serwis Samochodowy
+          <h1 className="mb-4 max-w-2xl text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+            Pomoc Drogowa Cychry, Dębno i Kostrzyn
           </h1>
-
-          <p className="mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">
-            Awaria na trasie? Problem z silnikiem? Szybki dojazd w okolicy Cychr, Dębna oraz Kostrzyna nad Odrą -
-            profesjonalny warsztat oraz mobilna wulkanizacja. Pomożemy w każdej sytuacji.
+          <p className="mb-8 max-w-xl text-lg text-muted-foreground md:text-xl">
+            Całodobowa pomoc drogowa, profesjonalny warsztat samochodowy i usługi wulkanizacji. Szybki dojazd, rzetelna obsługa, sprawdzone rozwiązania.
           </p>
 
-          <div className="mt-6 inline-flex items-center gap-3 rounded-md border border-border bg-surface/70 px-4 py-2.5 backdrop-blur">
-            <div className="flex">
-              {[0,1,2,3,4].map(i => <Star key={i} className="h-4 w-4 fill-primary text-primary" />)}
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="tel:+48789225792"
+              className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-6 py-3 font-semibold text-white transition-all hover:bg-red-700 active:scale-95"
+            >
+              <Phone className="h-5 w-5" aria-hidden="true" />
+              Zadzwoń teraz
+            </a>
+            <Link
+              to="/pomoc-drogowa-cychry"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-6 py-3 font-semibold transition-all hover:bg-muted"
+            >
+              <MapPin className="h-5 w-5" aria-hidden="true" />
+              Nasza lokalizacja
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden border-b border-border/60">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <div className="grid gap-8 md:grid-cols-2">
+            <div className="flex flex-col justify-center">
+              <h2 className="mb-6 text-3xl font-bold tracking-tight">
+                Dlaczego warto wybrać CarBoss?
+              </h2>
+              <ul className="space-y-4">
+                <li className="flex gap-4">
+                  <Zap className="h-6 w-6 shrink-0 text-red-500" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-semibold">Szybki dojazd</h3>
+                    <p className="text-sm text-muted-foreground">Maksymalnie do 30 minut na terenie obsługi</p>
+                  </div>
+                </li>
+                <li className="flex gap-4">
+                  <Wrench className="h-6 w-6 shrink-0 text-red-500" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-semibold">Profesjonalne naprawy</h3>
+                    <p className="text-sm text-muted-foreground">Doświadczona załoga, nowoczesny sprzęt</p>
+                  </div>
+                </li>
+                <li className="flex gap-4">
+                  <Banknote className="h-6 w-6 shrink-0 text-red-500" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-semibold">Przejrzyste ceny</h3>
+                    <p className="text-sm text-muted-foreground">Bez ukrytych opłat, wycena przed pracą</p>
+                  </div>
+                </li>
+              </ul>
             </div>
-            <span className="text-sm font-semibold">5.0</span>
-            <span className="text-sm text-muted-foreground">— Idealna ocena na Google Maps</span>
+            <div className="relative flex items-center justify-center overflow-hidden rounded-xl bg-muted">
+              <img
+                src={heroTow}
+                alt="Holowanie samochodu — pomoc drogowa CarBoss Tomaszewski"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border/60 bg-muted/40">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <h2 className="mb-4 text-center text-3xl font-bold tracking-tight">Nasze usługi</h2>
+          <p className="mb-12 text-center text-muted-foreground">
+            Kompleksowa oferta wsparcia dla kierowców i właścicieli pojazdów
+          </p>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="rounded-xl border border-border/40 bg-background p-6 transition-all hover:border-red-500/50 hover:shadow-lg">
+              <Truck className="mb-4 h-8 w-8 text-red-500" aria-hidden="true" />
+              <h3 className="mb-2 font-semibold">Holowanie</h3>
+              <p className="text-sm text-muted-foreground">
+                Transport pojazdów uszkodzonych, wypadnięte systemy hamulcowe, przebitych opon
+              </p>
+            </div>
+            <div className="rounded-xl border border-border/40 bg-background p-6 transition-all hover:border-red-500/50 hover:shadow-lg">
+              <Wrench className="mb-4 h-8 w-8 text-red-500" aria-hidden="true" />
+              <h3 className="mb-2 font-semibold">Warsztat samochodowy</h3>
+              <p className="text-sm text-muted-foreground">
+                Naprawy elektryczne, mechaniczne, diagnostyka komputerowa, wymiana olejów
+              </p>
+            </div>
+            <div className="rounded-xl border border-border/40 bg-background p-6 transition-all hover:border-red-500/50 hover:shadow-lg">
+              <CircleDot className="mb-4 h-8 w-8 text-red-500" aria-hidden="true" />
+              <h3 className="mb-2 font-semibold">Wulkanizacja</h3>
+              <p className="text-sm text-muted-foreground">
+                Wymiana opon, centowanie, naprawa, montaż felg i czujników ciśnienia
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border/60">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <h2 className="mb-12 text-center text-3xl font-bold tracking-tight">Nasza galeria</h2>
+
+          <div className="relative mb-8 overflow-hidden rounded-xl bg-muted">
+            <div className="relative h-96 w-full overflow-hidden">
+              <img
+                src={galleryImages[currentImageIndex]}
+                alt={`Galeria CarBoss — zdjęcie ${currentImageIndex + 1} z ${galleryImages.length}`}
+                className="h-full w-full object-cover transition-opacity duration-500"
+                loading="lazy"
+              />
+            </div>
+
+            <button
+              onClick={handlePrevImage}
+              className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white transition-all hover:bg-black/70"
+              aria-label="Poprzednie zdjęcie"
+            >
+              <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+            </button>
+            <button
+              onClick={handleNextImage}
+              className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white transition-all hover:bg-black/70"
+              aria-label="Następne zdjęcie"
+            >
+              <ChevronRight className="h-6 w-6" aria-hidden="true" />
+            </button>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={TEL}
-              className="pulse-red group inline-flex items-center justify-center gap-3 rounded-md bg-[var(--gradient-red)] px-6 py-4 text-base font-bold tracking-wide text-primary-foreground shadow-[var(--shadow-red-lg)] transition-transform hover:scale-[1.02]"
-            >
-              <Phone className="h-5 w-5" />
-              <span>WEZWIJ POMOC 24/7<br /><br /></span>
-            </a>
-            <a
-              href="#kontakt"
-              className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-border bg-surface/50 px-6 py-4 text-base font-semibold text-foreground backdrop-blur transition-colors hover:border-primary hover:text-primary"
-            >
-              <Calendar className="h-5 w-5" />
-              Umów się do warsztatu
-            </a>
-          </div>
-
-          <div className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-border pt-6">
-            {[
-              ["24/7", "Dostępność"],
-              ["5.0★", "Google Maps"],
-              ["~30min", "Średni dojazd"],
-            ].map(([v, l]) => (
-              <div key={l}>
-                <div className="font-display text-2xl font-bold text-foreground md:text-3xl">{v}</div>
-                <div className="text-xs uppercase tracking-wider text-muted-foreground">{l}</div>
-              </div>
+          <div className="flex justify-center gap-2">
+            {galleryImages.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentImageIndex(idx)}
+                className={`h-2 w-2 rounded-full transition-all ${
+                  idx === currentImageIndex ? "bg-red-500 w-6" : "bg-muted-foreground/30"
+                }`}
+                aria-label={`Przejdź do zdjęcia ${idx + 1}`}
+              />
             ))}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-const PILLARS = [
-  {
-    id: "pomoc",
-    icon: Truck,
-    tag: "01 / Pomoc",
-    title: "Pomoc Drogowa 24/7",
-    desc: "Holowanie samochodów osobowych i dostawczych, uruchamianie pojazdów, wymiana koła na trasie, awaryjny dowóz paliwa, drobne naprawy na miejscu awarii. Szybki czas reakcji!",
-    bullets: ["Holowanie osobowe & dostawcze", "Uruchamianie pojazdów", "Wymiana koła w trasie", "Dowóz paliwa"],
-  },
-  {
-    id: "warsztat",
-    icon: Wrench,
-    tag: "02 / Warsztat",
-    title: "Warsztat Mechaniczny",
-    desc: "Pełna diagnostyka komputerowa, profesjonalne naprawy silnika, zaawansowany serwis zawieszenia i układu hamulcowego, okresowa wymiana oleju oraz filtrów, pełny serwis klimatyzacji.",
-    bullets: ["Diagnostyka komputerowa", "Naprawy silnika", "Zawieszenie & hamulce", "Serwis klimatyzacji"],
-  },
-  {
-    id: "opony",
-    icon: CircleDot,
-    tag: "03 / Opony",
-    title: "Wulkanizacja & Opony",
-    desc: "Sezonowa wymiana opon, precyzyjne wyważanie kół, profesjonalna naprawa uszkodzonego ogumienia. Działamy sprawnie i na profesjonalnym sprzęcie.",
-    bullets: ["Sezonowa wymiana opon", "Wyważanie kół", "Naprawa ogumienia", "Profesjonalny sprzęt"],
-  },
-];
-
-function Pillars() {
-  return (
-    <section className="relative border-t border-border/60 py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Trzy filary</div>
-            <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
-              Wszystko, czego potrzebuje Twój samochód —<br className="hidden md:block" />
-              <span className="text-muted-foreground">w jednym miejscu.</span>
-            </h2>
-          </div>
-          <p className="max-w-md text-muted-foreground">
-            Od awarii na drodze po pełny serwis i wymianę opon. Bez podwykonawców, bez ukrytych kosztów.
+      <section className="border-b border-border/60 bg-muted/40">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <h2 className="mb-4 text-center text-3xl font-bold tracking-tight">Obsługiwane obszary</h2>
+          <p className="mb-12 text-center text-muted-foreground">
+            Szybki dojazd i profesjonalna obsługa na terenie całego regionu
           </p>
-        </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {PILLARS.map(({ id, icon: Icon, tag, title, desc, bullets }) => (
-            <article
-              key={id}
-              id={id}
-              className="group relative overflow-hidden rounded-lg border border-border bg-surface p-8 transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-[var(--shadow-red)]"
-            >
-              <div className="absolute right-0 top-0 h-32 w-32 translate-x-12 -translate-y-12 rounded-full bg-primary/15 blur-3xl transition-opacity group-hover:opacity-100 opacity-0" />
-              <div className="relative">
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="grid h-14 w-14 place-items-center rounded-md bg-[var(--gradient-red)] shadow-[var(--shadow-red)]">
-                    <Icon className="h-7 w-7 text-primary-foreground" />
-                  </div>
-                  <span className="font-display text-xs font-semibold uppercase tracking-widest text-muted-foreground">{tag}</span>
-                </div>
-                <h3 className="font-display text-2xl font-bold tracking-tight">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-                <ul className="mt-6 space-y-2.5 border-t border-border pt-6">
-                  {bullets.map(b => (
-                    <li key={b} className="flex items-center gap-2.5 text-sm">
-                      <ArrowRight className="h-3.5 w-3.5 text-primary" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={TEL}
-                  className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-glow"
-                >
-                  Zadzwoń teraz <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const SERVICES = [
-  {
-    id: "mobilna-wulkanizacja",
-    icon: CircleDot,
-    tag: "Mobilnie",
-    title: "Mobilna wulkanizacja",
-    desc: "Naprawy ogumienia i wymiana opon bez konieczności odwozu pojazdu do stacjonarnego serwisu. Docieramy na miejsce awarii z pełnym sprzętem wulkanizacyjnym.",
-    bullets: ["Naprawa przebitych opon", "Wymiana koła w trasie", "Mobilny sprzęt wulkanizacyjny", "Szybki dojazd do klienta"],
-  },
-  {
-    id: "mobilny-mechanik",
-    icon: Wrench,
-    tag: "Mobilnie",
-    title: "Mobilny mechanik",
-    desc: "Diagnostyka i drobne naprawy na miejscu awarii. Oszczędzasz czas i koszt holowania — wiele usterek likwidujemy bezpośrednio u klienta lub na drodze.",
-    bullets: ["Diagnostyka komputerowa", "Uruchamianie i drobne naprawy", "Wymiana akumulatorów", "Usługa w terenie"],
-  },
-  {
-    id: "serwis-tir",
-    icon: Truck,
-    tag: "TIR",
-    title: "Serwis mobilny TIR",
-    desc: "Pomoc drogowa i serwis dla pojazdów ciężarowych, autobusów oraz przyczep. Odpowiedni sprzęt i doświadczenie pozwalają nam obsługiwać także duże samochody dostawcze.",
-    bullets: ["Holowanie ciężarowe", "Naprawy TIR i busów", "Pomoc na trasie", "Autostrady i drogi krajowe"],
-  },
-  {
-    id: "autostrady",
-    icon: Navigation,
-    tag: "Autostrady",
-    title: "Obsługujemy autostrady",
-    desc: "Szybka reakcja na głównych polskich trasach szybkiego ruchu. Bez względu na to, gdzie staniesz — jesteśmy w zasięgu i dojedziemy możliwie najszybciej.",
-    bullets: ["Autostrada S3", "Autostrada A2", "Autostrada A12", "Autostrada A10"],
-  },
-];
-
-function Services() {
-  return (
-    <section className="relative border-t border-border/60 bg-surface/20 py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Co jeszcze robimy</div>
-            <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
-              Mobilne usługi i obsługa <span className="text-muted-foreground">dużych tras.</span>
-            </h2>
-          </div>
-          <p className="max-w-md text-muted-foreground">
-            Wulkanizacja, mechanik oraz serwis TIR w wariancie mobilnym — dojeżdżamy tam, gdzie jesteś potrzebny, również na autostradach S3, A2, A12 i A10.
-          </p>
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          {SERVICES.map(({ id, icon: Icon, tag, title, desc, bullets }) => (
-            <article
-              key={id}
-              id={id}
-              className="group relative overflow-hidden rounded-lg border border-border bg-surface p-8 transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-[var(--shadow-red)]"
-            >
-              <div className="absolute right-0 top-0 h-32 w-32 translate-x-12 -translate-y-12 rounded-full bg-primary/15 blur-3xl transition-opacity group-hover:opacity-100 opacity-0" />
-              <div className="relative">
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="grid h-14 w-14 place-items-center rounded-md bg-[var(--gradient-red)] shadow-[var(--shadow-red)]">
-                    <Icon className="h-7 w-7 text-primary-foreground" />
-                  </div>
-                  <span className="font-display text-xs font-semibold uppercase tracking-widest text-muted-foreground">{tag}</span>
-                </div>
-                <h3 className="font-display text-2xl font-bold tracking-tight">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-                <ul className="mt-6 space-y-2.5 border-t border-border pt-6">
-                  {bullets.map(b => (
-                    <li key={b} className="flex items-center gap-2.5 text-sm">
-                      <ArrowRight className="h-3.5 w-3.5 text-primary" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={TEL}
-                  className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-glow"
-                >
-                  Zadzwoń teraz <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const WHY = [
-  { icon: Zap, title: "Szybki dojazd", desc: "Gwarantujemy ekspresowy czas reakcji na każde zgłoszenie." },
-  { icon: Banknote, title: "Uczciwe ceny", desc: "Jasne warunki i fachowa obsługa bez ukrytych kosztów." },
-  { icon: Layers, title: "Kompleksowość", desc: "Holujemy i naprawiamy w jednym miejscu — od A do Z." },
-  { icon: Clock, title: "Dostępność 24/7", desc: "Pracujemy całą dobę, 7 dni w tygodniu, również w święta." },
-];
-
-function Why() {
-  return (
-    <section className="relative border-t border-border/60 bg-surface/40 py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-14 max-w-2xl">
-          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Nasze atuty</div>
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
-            Dlaczego <span className="text-gradient-red">CarBoss</span>?
-          </h2>
-        </div>
-        <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {WHY.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="group bg-surface p-8 transition-colors hover:bg-surface-elevated">
-              <Icon className="h-9 w-9 text-primary transition-transform group-hover:scale-110" />
-              <h3 className="mt-5 font-display text-xl font-bold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Gallery() {
-  const images = [
-    { src: "/z1.jpg", alt: "Transport Ford Mondeo na lawecie CarBoss" },
-    { src: "/z2.jpg", alt: "Laweta CarBoss z Mercedesem Sprinter" },
-    { src: "/z3.jpg", alt: "Transport Forda Explorera i Kugi" },
-    { src: "/z4.jpg", alt: "Transport jachtu na lawecie" },
-    { src: "/z5.jpg", alt: "Transport łodzi żaglowej" },
-    { src: "/z6.jpg", alt: "Flota lawet CarBoss K09" },
-    { src: "/z7.jpg", alt: "Transport busa Renault Trafic" },
-    { src: "/z8.jpg", alt: "Transport Forda Transita" },
-    { src: "/z9.jpg", alt: "Transport maszyn budowlanych" },
-  ];
-  const [lightbox, setLightbox] = useState<number | null>(null);
-  const scrollerRef = useRef<HTMLDivElement>(null);
-
-  const scrollBy = (dir: 1 | -1) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-
-  const next = () => setLightbox((i) => (i === null ? null : (i + 1) % images.length));
-  const prev = () => setLightbox((i) => (i === null ? null : (i - 1 + images.length) % images.length));
-
-  useEffect(() => {
-    if (lightbox === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [lightbox]);
-
-  return (
-    <section className="relative border-t border-border/60 py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-10 flex items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Galeria</div>
-            <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">Nasza Flota i Realizacje</h2>
-            <p className="mt-4 text-muted-foreground">Przewiń galerię i kliknij zdjęcie, aby zobaczyć w pełnym rozmiarze.</p>
-          </div>
-          <div className="hidden gap-2 md:flex">
-            <button onClick={() => scrollBy(-1)} aria-label="Poprzednie" className="grid h-11 w-11 place-items-center rounded-md border border-border bg-surface transition-colors hover:border-primary hover:text-primary">
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button onClick={() => scrollBy(1)} aria-label="Następne" className="grid h-11 w-11 place-items-center rounded-md border border-border bg-surface transition-colors hover:border-primary hover:text-primary">
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-
-        <div
-          ref={scrollerRef}
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]"
-        >
-          {images.map(({ src, alt }, i) => (
-            <button
-              key={src}
-              onClick={() => setLightbox(i)}
-              className="group relative aspect-[4/3] w-[85%] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-surface sm:w-[60%] md:w-[42%] lg:w-[32%]"
-            >
-              <img
-                src={src}
-                alt={alt}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 text-left text-xs font-medium text-foreground/90 opacity-0 transition-opacity group-hover:opacity-100">
-                {alt}
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {lightbox !== null && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4"
-          onClick={() => setLightbox(null)}
-        >
-          <button
-            aria-label="Zamknij"
-            onClick={() => setLightbox(null)}
-            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-md border border-white/20 bg-black/60 text-white hover:bg-white/10"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <button
-            aria-label="Poprzednie"
-            onClick={(e) => { e.stopPropagation(); prev(); }}
-            className="absolute left-4 grid h-12 w-12 place-items-center rounded-md border border-white/20 bg-black/60 text-white hover:bg-white/10"
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </button>
-          <img
-            src={images[lightbox].src}
-            alt={images[lightbox].alt}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] max-w-[90vw] rounded-lg object-contain shadow-2xl"
-          />
-          <button
-            aria-label="Następne"
-            onClick={(e) => { e.stopPropagation(); next(); }}
-            className="absolute right-4 grid h-12 w-12 place-items-center rounded-md border border-white/20 bg-black/60 text-white hover:bg-white/10"
-          >
-            <ChevronRight className="h-6 w-6" />
-          </button>
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-4 py-1.5 text-xs font-semibold text-white">
-            {lightbox + 1} / {images.length}
-          </div>
-        </div>
-      )}
-    </section>
-  );
-}
-
-function Contact() {
-  const [revealPhone, setRevealPhone] = useState(false);
-  return (
-    <section id="kontakt" className="relative border-t border-border/60 bg-surface/40 py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-14 max-w-2xl">
-          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Kontakt</div>
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">Jesteśmy zawsze pod ręką</h2>
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-lg border border-border bg-surface p-8 md:p-10">
-            <h3 className="font-display text-xl font-bold uppercase tracking-wider text-muted-foreground">Pomoc Drogowa CarBoss</h3>
-            <p className="font-display text-2xl font-bold">Tomaszewski</p>
-
-            <div className="mt-8 space-y-6">
-              {revealPhone ? (
-                <a href={TEL} className="group flex items-start gap-4 rounded-md border border-border bg-surface-elevated p-5 transition-colors hover:border-primary">
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-[var(--gradient-red)] shadow-[var(--shadow-red)]">
-                    <Phone className="h-6 w-6 text-primary-foreground" />
-                  </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {LOCAL_AREAS.map((area) => (
+              <Link
+                key={area.slug}
+                to={`/${area.slug}`}
+                className="group rounded-xl border border-border/40 bg-background p-6 transition-all hover:border-red-500/50 hover:shadow-lg"
+              >
+                <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Telefon — 24/7</div>
-                    <div className="font-display text-2xl font-bold text-foreground transition-colors group-hover:text-primary">+48 {PHONE}</div>
+                    <h3 className="font-semibold group-hover:text-red-500">{area.city}</h3>
+                    <p className="text-sm text-muted-foreground">{area.description}</p>
                   </div>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setRevealPhone(true)}
-                  className="group flex w-full items-start gap-4 rounded-md border border-border bg-surface-elevated p-5 text-left transition-colors hover:border-primary"
-                >
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-[var(--gradient-red)] shadow-[var(--shadow-red)]">
-                    <Phone className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Telefon — 24/7</div>
-                    <div className="font-display text-2xl font-bold text-foreground transition-colors group-hover:text-primary">Odkryj numer</div>
-                  </div>
-                </button>
-              )}
-
-              <div className="flex items-start gap-4 p-1">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md border border-border bg-surface-elevated">
-                  <MapPin className="h-6 w-6 text-primary" />
+                  <ArrowRight className="h-5 w-5 text-muted-foreground transition-all group-hover:text-red-500 group-hover:translate-x-1" aria-hidden="true" />
                 </div>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Adres warsztatu</div>
-                  <div className="text-base font-semibold">Słoneczna 3A</div>
-                  <div className="text-muted-foreground">74-404 Cychry, Polska</div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 p-1">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md border border-border bg-surface-elevated">
-                  <Clock className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Godziny otwarcia</div>
-                  <div className="text-base font-semibold">Czynne całą dobę</div>
-                  <div className="text-muted-foreground">24/7 — pomoc drogowa</div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 p-1">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md border border-border bg-surface-elevated">
-                  <ShieldCheck className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Ocena Google</div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-display text-lg font-bold">5.0</span>
-                    <div className="flex">{[0,1,2,3,4].map(i => <Star key={i} className="h-4 w-4 fill-primary text-primary" />)}</div>
-                  </div>
-                  <div className="text-sm text-muted-foreground">na podstawie opinii w Google Maps</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative overflow-hidden rounded-lg border border-border bg-surface">
-            <iframe
-              title="Mapa — CarBoss Cychry"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=14.50%2C52.66%2C14.95%2C52.85&layer=mapnik&marker=52.7475%2C14.7297"
-              className="h-[360px] w-full grayscale-[0.6] contrast-125 lg:h-full lg:min-h-[520px]"
-              style={{ filter: "invert(0.92) hue-rotate(180deg)" }}
-              loading="lazy"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-              <div className="rounded-lg border border-border bg-background/95 p-5 backdrop-blur">
-                <div className="mb-3 flex items-center gap-2">
-                  <Navigation className="h-4 w-4 text-primary" />
-                  <div className="text-xs font-semibold uppercase tracking-widest text-primary">Obszar działania</div>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Strategicznie pokrywamy <span className="font-semibold text-foreground">Cychry</span>,{" "}
-                  <span className="font-semibold text-foreground">Dębno</span>,{" "}
-                  <span className="font-semibold text-foreground">Kostrzyn nad Odrą</span> oraz okoliczne drogi regionalne i krajowe.
-                </p>
-              </div>
-            </div>
+              </Link>
+            ))}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-function AreaLinks() {
-  return (
-    <section className="border-t border-border/60 py-16 md:py-20">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-8 max-w-2xl">
-          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Obszar działania</div>
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Gdzie dojeżdżamy</h2>
-          <p className="mt-4 text-muted-foreground">
-            Sprawdź szczegóły usług w swojej okolicy — pomoc drogowa, warsztat i wulkanizacja 24/7.
+      <section className="border-b border-border/60">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <h2 className="mb-4 text-center text-3xl font-bold tracking-tight">O nas</h2>
+          <p className="mx-auto mb-8 max-w-2xl text-center text-muted-foreground">
+            CarBoss Tomaszewski to zespół doświadczonych specjalistów poświęconych zapewnieniu najwyższej jakości usług. Pracujemy 24 godziny na dobę, aby w każdej sytuacji zapewnić bezpieczeństwo naszych klientów.
           </p>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-xl border border-border/40 bg-muted/40 p-6">
+              <ShieldCheck className="mb-4 h-8 w-8 text-red-500" aria-hidden="true" />
+              <h3 className="mb-2 font-semibold">Gwarancja jakości</h3>
+              <p className="text-sm text-muted-foreground">
+                Wszystkie prace wykonujemy z najwyższymi standardami bezpieczeństwa i jakości
+              </p>
+            </div>
+            <div className="rounded-xl border border-border/40 bg-muted/40 p-6">
+              <Calendar className="mb-4 h-8 w-8 text-red-500" aria-hidden="true" />
+              <h3 className="mb-2 font-semibold">Dostępność</h3>
+              <p className="text-sm text-muted-foreground">
+                Jesteśmy zawsze dostępni — dzień, noc, weekendy, święta. Bez przerwy.
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {LOCAL_AREAS.map((a) => (
-            <Link
-              key={a.slug}
-              to={`/${a.slug}` as string}
-              className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-surface px-5 py-5 text-sm font-semibold transition-all hover:-translate-y-1 hover:border-primary/60 hover:text-primary hover:shadow-[var(--shadow-red)]"
-            >
-              <span>Pomoc drogowa {a.city}</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          ))}
+      </section>
+
+      <footer className="border-t border-border/60 bg-muted/40">
+        <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
+          <div className="grid gap-8 md:grid-cols-4">
+            <div>
+              <h3 className="mb-4 font-semibold">CarBoss Tomaszewski</h3>
+              <p className="text-sm text-muted-foreground">
+                Całodobowa pomoc drogowa, warsztat samochodowy i wulkanizacja
+              </p>
+            </div>
+            <div>
+              <h4 className="mb-4 font-semibold">Strony</h4>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <Link to="/" className="text-muted-foreground transition-colors hover:text-foreground">
+                    Strona główna
+                  </Link>
+                </li>
+                {LOCAL_AREAS.map((area) => (
+                  <li key={area.slug}>
+                    <Link
+                      to={`/${area.slug}`}
+                      className="text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {area.city}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="mb-4 font-semibold">Kontakt</h4>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <a href="tel:+48789225792" className="text-muted-foreground transition-colors hover:text-foreground">
+                    +48 789 225 792
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:kontakt@carboss24.pl" className="text-muted-foreground transition-colors hover:text-foreground">
+                    kontakt@carboss24.pl
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="mb-4 font-semibold">Godziny</h4>
+              <p className="text-sm text-muted-foreground">
+                Poniedziałek - Niedziela<br />
+                00:00 - 23:59
+              </p>
+            </div>
+          </div>
+          <div className="border-t border-border/60 mt-8 pt-8">
+            <p className="text-center text-sm text-muted-foreground">
+              © 2025 CarBoss Tomaszewski. Wszelkie prawa zastrzeżone.
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Footer() {
-
-  return (
-    <footer className="border-t border-border bg-background py-10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground md:flex-row md:px-8">
-        <img src="/logoo.png" alt="CarBoss Tomaszewski – pomoc drogowa 24/7 i warsztat w Cychrach" className="h-10 w-auto" />
-        <div>© {new Date().getFullYear()} Pomoc Drogowa CarBoss — Cychry, Polska. Wszelkie prawa zastrzeżone.</div>
-      </div>
-    </footer>
-  );
-}
-
-function MobileCallBar() {
-  return (
-    <a
-      href={TEL}
-      className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-center gap-2 bg-[var(--gradient-red)] px-4 py-4 text-center font-display text-base font-bold tracking-wide text-primary-foreground shadow-[var(--shadow-red-lg)] md:hidden"
-    >
-      <Phone className="h-5 w-5 animate-pulse" />
-      WEZWIJ CARBOSS 24/7: {PHONE}
-    </a>
+      </footer>
+    </div>
   );
 }
