@@ -77,6 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "edp4cwPoW9WdbpSClGTBRkjQJ_mdzlNxmwPoS2wEIp8" },
       { title: "CarBoss Tomaszewski — Pomoc Drogowa 24/7 i Warsztat | Cychry, Dębno" },
       { name: "description", content: "Całodobowa pomoc drogowa, profesjonalny warsztat samochodowy i wulkanizacja w Cychrach. Szybki dojazd, uczciwe ceny. Zadzwoń: 789 225 792." },
       { name: "author", content: "CarBoss Tomaszewski" },
