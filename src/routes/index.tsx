@@ -6,17 +6,6 @@ import {
   Phone, Wrench, Truck, CircleDot, Star, MapPin, Clock, ShieldCheck,
   Zap, Banknote, Layers, Calendar, ArrowRight, Navigation, ChevronLeft, ChevronRight, X,
 } from "lucide-react";
-import heroTow from "@/assets/hero-tow.jpg";
-import carBossLogo from "@/assets/carbosslogoo.png.asset.json";
-import z1 from "@/assets/z1.jpg.asset.json";
-import z2 from "@/assets/z2.jpg.asset.json";
-import z3 from "@/assets/z3.jpg.asset.json";
-import z4 from "@/assets/z4.jpg.asset.json";
-import z5 from "@/assets/z5.jpg.asset.json";
-import z6 from "@/assets/z6.jpg.asset.json";
-import z7 from "@/assets/z7.jpg.asset.json";
-import z8 from "@/assets/z8.jpg.asset.json";
-import z9 from "@/assets/z9.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -115,7 +104,7 @@ function Hero() {
     <section id="top" className="relative overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={heroTow}
+          src="/hero-tow.jpg"
           alt="Pomoc drogowa CarBoss — laweta załadunek pojazdu"
           width={1920}
           height={1280}
