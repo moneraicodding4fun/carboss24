@@ -181,6 +181,14 @@ export function LocalAreaPage({ slug }: { slug: string }) {
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 text-center text-sm text-muted-foreground md:px-8">
           <img src="/logo.png" alt="CarBoss Tomaszewski" className="h-10 w-auto" />
           <p>Słoneczna 3A, 74-404 Cychry · +48 {PHONE} · pomoc drogowa 24/7</p>
+          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link to="/regulamin" className="transition-colors hover:text-primary">
+              Regulamin
+            </Link>
+            <Link to="/polityka-prywatnosci" className="transition-colors hover:text-primary">
+              Polityka prywatności
+            </Link>
+          </nav>
         </div>
       </footer>
 

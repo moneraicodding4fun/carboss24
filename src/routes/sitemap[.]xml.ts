@@ -20,6 +20,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/pomoc-drogowa-debno", changefreq: "monthly", priority: "0.9" },
           { path: "/pomoc-drogowa-kostrzyn-nad-odra", changefreq: "monthly", priority: "0.9" },
           { path: "/pomoc-drogowa-autostrada-s3", changefreq: "monthly", priority: "0.8" },
+          { path: "/regulamin", changefreq: "yearly", priority: "0.3" },
+          { path: "/polityka-prywatnosci", changefreq: "yearly", priority: "0.3" },
         ];
 
 
