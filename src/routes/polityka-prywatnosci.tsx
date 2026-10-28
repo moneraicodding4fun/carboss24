@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import html from "../../public/polityka-prywatnosci.html?raw";
+import html from "../content/polityka-prywatnosci.html?raw";
 
 export const Route = createFileRoute("/polityka-prywatnosci")({
   server: {

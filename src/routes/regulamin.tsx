@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import html from "../../public/regulamin.html?raw";
+import html from "../content/regulamin.html?raw";
 
 export const Route = createFileRoute("/regulamin")({
   server: {
