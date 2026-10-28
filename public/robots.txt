@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://carboss24.lovable.app/sitemap.xml
+Sitemap: https://www.wulkanizacjalaweta24.pl/sitemap.xml

@@ -1,6 +1,6 @@
 export const PHONE = "789 225 792";
 export const TEL = "tel:+48789225792";
-export const SITE = "https://carboss24.lovable.app";
+export const SITE = "https://www.wulkanizacjalaweta24.pl";
 
 export interface LocalArea {
   slug: string;

@@ -21,14 +21,17 @@ import z9 from "@/assets/z9.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CarBoss Tomaszewski — Pomoc Drogowa 24/7 | Cychry, Dębno" },
-      { name: "description", content: "Całodobowa pomoc drogowa, warsztat samochodowy i wulkanizacja w Cychrach. Holowanie, naprawy, opony. Zadzwoń 789 225 792." },
-      { property: "og:title", content: "CarBoss Tomaszewski — Pomoc Drogowa 24/7" },
+      { title: "Pomoc Drogowa & Laweta 24/7 Cychry, Dębno | CarBoss" },
+      { name: "description", content: "Pomoc drogowa 24/7, laweta, wulkanizacja i warsztat w Cychrach, Dębnie i Kostrzynie nad Odrą. Holowanie, naprawy, opony. Tel: 789 225 792" },
+      { property: "og:title", content: "Pomoc Drogowa & Laweta 24/7 | CarBoss Tomaszewski" },
       { property: "og:description", content: "Awaria na trasie? Szybki dojazd, profesjonalny warsztat i wulkanizacja. Cychry, Dębno, Kostrzyn nad Odrą." },
-      { property: "og:url", content: "https://carboss24.lovable.app/" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.wulkanizacjalaweta24.pl/" },
+      { property: "og:image", content: "https://www.wulkanizacjalaweta24.pl/cb1.jpg" },
+      { property: "og:locale", content: "pl_PL" },
     ],
     links: [
-      { rel: "canonical", href: "https://carboss24.lovable.app/" },
+      { rel: "canonical", href: "https://www.wulkanizacjalaweta24.pl/" },
     ],
     scripts: [
       {
@@ -39,8 +42,14 @@ export const Route = createFileRoute("/")({
           name: "CarBoss Tomaszewski",
           description: "Całodobowa pomoc drogowa, warsztat samochodowy i wulkanizacja w Cychrach.",
           telephone: "+48789225792",
-          url: "https://carboss24.lovable.app/",
-          image: "https://carboss24.lovable.app/cb1.jpg",
+          url: "https://www.wulkanizacjalaweta24.pl/",
+          image: "https://www.wulkanizacjalaweta24.pl/cb1.jpg",
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: "5.0",
+            bestRating: "5",
+            reviewCount: "12"
+          },
           address: {
             "@type": "PostalAddress",
             streetAddress: "Słoneczna 3A",
@@ -71,6 +80,7 @@ function Index() {
       <Services />
       <Why />
       <Gallery />
+      <AreaLinks />
       <Contact />
       <Footer />
       <MobileCallBar />
