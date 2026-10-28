@@ -1,0 +1,11 @@
+{
+  "routes": [
+    {
+      "src": "/googlee316372cc9d3fadc.html",
+      "dest": "/googlee316372cc9d3fadc.html",
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8"
+      }
+    }
+  ]
+}
