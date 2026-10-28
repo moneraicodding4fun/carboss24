@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Images
+- Serve every app photo from `public/` with a root-absolute path (`/z1.jpg`, `/logo.png`) — the owner edits and version-controls photos there in the synced GitHub repository, so bundling them through `src/assets` imports or CDN asset pointers would take them out of their reach.
+
