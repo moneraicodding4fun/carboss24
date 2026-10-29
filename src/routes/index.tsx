@@ -21,16 +21,20 @@ import z9 from "@/assets/z9.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pomoc Drogowa & Laweta 24/7 Cychry, Dębno | CarBoss" },
-      { name: "description", content: "Profesjonalna pomoc drogowa 24/7 w Cychry i Dębnie. Laweta, holowanie, wulkanizacja mobilna. Szybki dojazd, konkurencyjne ceny. Zadzwoń: 789 225 792" },
-      { property: "og:title", content: "Pomoc Drogowa & Laweta 24/7 | CarBoss Tomaszewski" },
-      { property: "og:description", content: "Awaria na trasie? Szybki dojazd, profesjonalny warsztat i wulkanizacja. Cychry, Dębno, Kostrzyn nad Odrą." },
+      { title: "Pomoc Drogowa 24/7 Cychry, Dębno, Gorzów Wielkopolski | Holowanie, Laweta, Wyciąganie z Rowu | CarBoss" },
+      { name: "description", content: "Pomoc drogowa 24/7 Cychry, Dębno, Kostrzyn, Gorzów Wielkopolski. Holowanie pojazdów, laweta, wyciąganie z rowu, dowóz paliwa, odpalanie z kabli, wulkanizacja mobilna. Dojazd ~30min. ☎ 789 225 792" },
+      { name: "keywords", content: "pomoc drogowa cychry, pomoc drogowa gorzów wielkopolski, holowanie pojazdów, laweta 24/7, wyciąganie z rowu, dowóz paliwa, odpalanie z kabli, wulkanizacja mobilna, pomoc drogowa dębno, pomoc drogowa kostrzyn" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: "Pomoc Drogowa 24/7 Cychry, Gorzów Wielkopolski | Holowanie, Wyciąganie z Rowu | CarBoss" },
+      { property: "og:description", content: "Holowanie pojazdów, laweta, wyciąganie z rowu, dowóz paliwa 24/7. Cychry, Dębno, Kostrzyn, Gorzów Wielkopolski. Szybki dojazd ~30min. Zadzwoń: 789 225 792" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.wulkanizacjalaweta24.pl/" },
       { property: "og:image", content: "https://www.wulkanizacjalaweta24.pl/cb1.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { property: "og:locale", content: "pl_PL" },
       { name: "geo.region", content: "PL-32" },
-      { name: "geo.placename", content: "Cychry" },
+      { name: "geo.placename", content: "Cychry, Gorzów Wielkopolski" },
       { name: "geo.position", content: "52.7475;14.7297" },
     ],
     links: [
@@ -41,33 +45,91 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "AutomotiveBusiness",
-          name: "CarBoss Tomaszewski",
-          description: "Całodobowa pomoc drogowa, warsztat samochodowy i wulkanizacja w Cychrach.",
+          "@type": ["AutomotiveBusiness", "LocalBusiness"],
+          name: "CarBoss Tomaszewski - Pomoc Drogowa 24/7",
+          alternateName: "CarBoss Cychry",
+          description: "Całodobowa pomoc drogowa, holowanie pojazdów, wyciąganie z rowu, dowóz paliwa, odpalanie z kabli, warsztat samochodowy i wulkanizacja w Cychrach, Dębnie, Kostrzynie i Gorzowie Wielkopolskim.",
           telephone: "+48789225792",
           url: "https://www.wulkanizacjalaweta24.pl/",
-          image: "https://www.wulkanizacjalaweta24.pl/cb1.jpg",
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "5.0",
-            bestRating: "5",
-            reviewCount: "12"
-          },
+          logo: "https://www.wulkanizacjalaweta24.pl/logo.png",
+          image: ["https://www.wulkanizacjalaweta24.pl/cb1.jpg", "https://www.wulkanizacjalaweta24.pl/z1.jpg", "https://www.wulkanizacjalaweta24.pl/z2.jpg"],
+          priceRange: "$$",
+          paymentAccepted: "Cash, Card, BLIK",
+          currenciesAccepted: "PLN",
           address: {
             "@type": "PostalAddress",
             streetAddress: "Słoneczna 3A",
             postalCode: "74-404",
             addressLocality: "Cychry",
+            addressRegion: "Lubuskie",
             addressCountry: "PL",
           },
           geo: { "@type": "GeoCoordinates", latitude: 52.7475, longitude: 14.7297 },
-          openingHours: "Mo-Su 00:00-24:00",
+          openingHoursSpecification: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            opens: "00:00",
+            closes: "23:59"
+          },
           areaServed: [
-            { "@type": "Place", "name": "Cychry", "geo": { "@type": "GeoCoordinates", "latitude": 52.7475, "longitude": 14.7297 } },
-            { "@type": "Place", "name": "Dębno", "geo": { "@type": "GeoCoordinates", "latitude": 52.7397, "longitude": 14.6931 } },
-            { "@type": "Place", "name": "Kostrzyn nad Odrą", "geo": { "@type": "GeoCoordinates", "latitude": 52.5876, "longitude": 14.6486 } }
+            { "@type": "City", "name": "Cychry", "geo": { "@type": "GeoCoordinates", "latitude": 52.7475, "longitude": 14.7297 } },
+            { "@type": "City", "name": "Dębno", "geo": { "@type": "GeoCoordinates", "latitude": 52.7397, "longitude": 14.6931 } },
+            { "@type": "City", "name": "Kostrzyn nad Odrą", "geo": { "@type": "GeoCoordinates", "latitude": 52.5876, "longitude": 14.6486 } },
+            { "@type": "City", "name": "Gorzów Wielkopolski", "geo": { "@type": "GeoCoordinates", "latitude": 52.7325, "longitude": 15.2369 } }
           ],
-          priceRange: "$$",
+          hasMap: "https://www.openstreetmap.org/?mlat=52.7475&mlon=14.7297#map=13/52.7475/14.7297",
+          sameAs: ["https://www.google.com/maps/place/CarBoss+Tomaszewski"]
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          serviceType: "Pomoc Drogowa 24/7",
+          provider: { "@type": "AutomotiveBusiness", name: "CarBoss Tomaszewski" },
+          areaServed: [
+            { "@type": "City", name: "Cychry" },
+            { "@type": "City", name: "Dębno" },
+            { "@type": "City", name: "Kostrzyn nad Odrą" },
+            { "@type": "City", name: "Gorzów Wielkopolski" }
+          ],
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Usługi Pomocy Drogowej",
+            itemListElement: [
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Holowanie pojazdów", description: "Holowanie samochodów osobowych, dostawczych i ciężarowych 24/7" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Wyciąganie z rowu", description: "Profesjonalne wyciąganie pojazdów z rowu, wykopów i trudnego terenu" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Dowóz paliwa", description: "Awaryjny dowóz paliwa na trasie 24 godziny na dobę" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Odpalanie z kabli", description: "Uruchamianie pojazdu, odpalanie z kabli, wymiana akumulatora" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobilna wulkanizacja", description: "Naprawa i wymiana opon na miejscu awarii" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Warsztat mechaniczny", description: "Diagnostyka, naprawy silnika, zawieszenia i układu hamulcowego" } }
+            ]
+          },
+          availableChannel: {
+            "@type": "ServiceChannel",
+            servicePhone: {
+              "@type": "ContactPoint",
+              telephone: "+48789225792",
+              contactType: "Emergency Roadside Assistance",
+              availableLanguage: "Polish",
+              areaServed: "PL",
+              hoursAvailable: "Mo-Su 00:00-24:00"
+            }
+          }
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Strona główna", item: "https://www.wulkanizacjalaweta24.pl/" },
+            { "@type": "ListItem", position: 2, name: "Pomoc Drogowa", item: "https://www.wulkanizacjalaweta24.pl/#pomoc" },
+            { "@type": "ListItem", position: 3, name: "Warsztat", item: "https://www.wulkanizacjalaweta24.pl/#warsztat" },
+            { "@type": "ListItem", position: 4, name: "Wulkanizacja", item: "https://www.wulkanizacjalaweta24.pl/#opony" }
+          ]
         }),
       },
     ],
@@ -157,15 +219,14 @@ function Hero() {
 
           <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
             <span className="text-gradient-red">Pomoc Drogowa, Laweta & Wulkanizacja</span> 24/7
-            <br />— Kompleksowy Serwis Samochodowy
+            <br />— Holowanie, Wyciąganie z Rowu, Dowóz Paliwa
           </h1>
 
           <h2 className="mt-6 max-w-2xl text-lg font-semibold text-foreground md:text-xl">
-            Laweta, Wulkanizacja i Warsztat w Cychrach, Dębnie i Kostrzynie nad Odrą
+            Laweta, Wulkanizacja i Warsztat w Cychrach, Dębnie, Kostrzynie nad Odrą i Gorzowie Wielkopolskim
           </h2>
           <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">
-            Awaria na trasie? Problem z silnikiem? Szybki dojazd w okolicy Cychr, Dębna oraz Kostrzyna nad Odrą -
-            profesjonalny warsztat oraz mobilna wulkanizacja. Pomożemy w każdej sytuacji.
+            Awaria na trasie? Holowanie pojazdów, odpalanie z kabli, wyciąganie z rowu, dowóz paliwa. Szybki dojazd w okolicy Cychr, Dębna, Kostrzyna nad Odrą i Gorzowa Wielkopolskiego - profesjonalny warsztat oraz mobilna wulkanizacja. Pomożemy w każdej sytuacji, 24 godziny na dobę.
           </p>
 
           <div className="mt-6 inline-flex items-center gap-3 rounded-md border border-border bg-surface/70 px-4 py-2.5 backdrop-blur">
@@ -182,7 +243,7 @@ function Hero() {
               className="pulse-red group inline-flex items-center justify-center gap-3 rounded-md bg-[var(--gradient-red)] px-6 py-4 text-base font-bold tracking-wide text-primary-foreground shadow-[var(--shadow-red-lg)] transition-transform hover:scale-[1.02]"
             >
               <Phone className="h-5 w-5" />
-              <span>WEZWIJ POMOC 24/7<br /><br /></span>
+              <span>WEZWIJ POMOC 24/7</span>
             </a>
             <a
               href="#kontakt"
@@ -217,8 +278,8 @@ const PILLARS = [
     icon: Truck,
     tag: "01 / Pomoc",
     title: "Pomoc Drogowa 24/7",
-    desc: "Holowanie samochodów osobowych i dostawczych, uruchamianie pojazdów, wymiana koła na trasie, awaryjny dowóz paliwa, drobne naprawy na miejscu awarii. Szybki czas reakcji!",
-    bullets: ["Holowanie osobowe & dostawcze", "Uruchamianie pojazdów", "Wymiana koła w trasie", "Dowóz paliwa"],
+    desc: "Holowanie samochodów osobowych i dostawczych na terenie Cychr, Dębna, Kostrzyna i Gorzowa Wielkopolskiego. Uruchamianie pojazdów, odpalanie z kabli, wyciąganie z rowu, wymiana koła na trasie, awaryjny dowóz paliwa, drobne naprawy na miejscu awarii. Szybki czas reakcji 24/7!",
+    bullets: ["Holowanie pojazdów osobowych & dostawczych", "Uruchamianie i odpalanie z kabli", "Wyciąganie z rowu i wykopów", "Dowóz paliwa na trasie", "Wymiana koła w terenie"],
   },
   {
     id: "warsztat",
@@ -635,7 +696,8 @@ function Contact() {
                 <p className="text-sm text-muted-foreground">
                   Strategicznie pokrywamy <span className="font-semibold text-foreground">Cychry</span>,{" "}
                   <span className="font-semibold text-foreground">Dębno</span>,{" "}
-                  <span className="font-semibold text-foreground">Kostrzyn nad Odrą</span> oraz okoliczne drogi regionalne i krajowe.
+                  <span className="font-semibold text-foreground">Kostrzyn nad Odrą</span>,{" "}
+                  <span className="font-semibold text-foreground">Gorzów Wielkopolski</span> oraz okoliczne drogi regionalne, krajowe i autostrady S3, A2.
                 </p>
               </div>
             </div>
@@ -677,7 +739,7 @@ function AreaLinks() {
 const FAQ_ITEMS = [
   {
     q: "Ile kosztuje pomoc drogowa w Cychrach?",
-    a: "Ceny zależą od rodzaju usługi i odległości. Holowanie w okolicy Cychr zaczyna się od przystępnych stawek. Zawsze informujemy o koszcie przed przyjazdem. Zadzwoń 789 225 792 po dokładną wycenę."
+    a: "Ceny zależą od rodzaju usługi i odległości. Holowanie pojazdów w okolicy Cychr, Dębna i Gorzowa Wielkopolskiego zaczyna się od przystępnych stawek. Wyciąganie z rowu, dowóz paliwa, odpalanie z kabli - zawsze informujemy o koszcie przed przyjazdem. Zadzwoń 789 225 792 po dokładną wycenę."
   },
   {
     q: "Jak szybko dojedziecie na pomoc drogową?",
