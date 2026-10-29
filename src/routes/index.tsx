@@ -22,13 +22,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Pomoc Drogowa & Laweta 24/7 Cychry, Dębno | CarBoss" },
-      { name: "description", content: "Pomoc drogowa 24/7, laweta, wulkanizacja i warsztat w Cychrach, Dębnie i Kostrzynie nad Odrą. Holowanie, naprawy, opony. Tel: 789 225 792" },
+      { name: "description", content: "Profesjonalna pomoc drogowa 24/7 w Cychry i Dębnie. Laweta, holowanie, wulkanizacja mobilna. Szybki dojazd, konkurencyjne ceny. Zadzwoń: 789 225 792" },
       { property: "og:title", content: "Pomoc Drogowa & Laweta 24/7 | CarBoss Tomaszewski" },
       { property: "og:description", content: "Awaria na trasie? Szybki dojazd, profesjonalny warsztat i wulkanizacja. Cychry, Dębno, Kostrzyn nad Odrą." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.wulkanizacjalaweta24.pl/" },
       { property: "og:image", content: "https://www.wulkanizacjalaweta24.pl/cb1.jpg" },
       { property: "og:locale", content: "pl_PL" },
+      { name: "geo.region", content: "PL-32" },
+      { name: "geo.placename", content: "Cychry" },
+      { name: "geo.position", content: "52.7475;14.7297" },
     ],
     links: [
       { rel: "canonical", href: "https://www.wulkanizacjalaweta24.pl/" },
@@ -59,7 +62,11 @@ export const Route = createFileRoute("/")({
           },
           geo: { "@type": "GeoCoordinates", latitude: 52.7475, longitude: 14.7297 },
           openingHours: "Mo-Su 00:00-24:00",
-          areaServed: ["Cychry", "Dębno", "Kostrzyn nad Odrą"],
+          areaServed: [
+            { "@type": "Place", "name": "Cychry", "geo": { "@type": "GeoCoordinates", "latitude": 52.7475, "longitude": 14.7297 } },
+            { "@type": "Place", "name": "Dębno", "geo": { "@type": "GeoCoordinates", "latitude": 52.7397, "longitude": 14.6931 } },
+            { "@type": "Place", "name": "Kostrzyn nad Odrą", "geo": { "@type": "GeoCoordinates", "latitude": 52.5876, "longitude": 14.6486 } }
+          ],
           priceRange: "$$",
         }),
       },
@@ -80,6 +87,7 @@ function Index() {
       <Services />
       <Why />
       <Gallery />
+      <FAQ />
       <AreaLinks />
       <Contact />
       <Footer />
@@ -93,7 +101,7 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 md:px-8">
         <a href="#top" className="flex items-center gap-2.5">
-  <img src="/logo.png" alt="CarBoss" className="h-20 w-auto" />
+  <img src="/logo.png" alt="CarBoss Tomaszewski - Pomoc Drogowa 24/7 Cychry" className="h-20 w-auto" />
 </a>
         <nav className="hidden items-center gap-8 lg:flex">
           {[
@@ -148,11 +156,14 @@ function Hero() {
           </div>
 
           <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
-            Całodobowa <span className="text-gradient-red">Pomoc Drogowa</span>
-            <br />& Kompleksowy Serwis Samochodowy
+            <span className="text-gradient-red">Pomoc Drogowa, Laweta & Wulkanizacja</span> 24/7
+            <br />— Kompleksowy Serwis Samochodowy
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">
+          <h2 className="mt-6 max-w-2xl text-lg font-semibold text-foreground md:text-xl">
+            Laweta, Wulkanizacja i Warsztat w Cychrach, Dębnie i Kostrzynie nad Odrą
+          </h2>
+          <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">
             Awaria na trasie? Problem z silnikiem? Szybki dojazd w okolicy Cychr, Dębna oraz Kostrzyna nad Odrą -
             profesjonalny warsztat oraz mobilna wulkanizacja. Pomożemy w każdej sytuacji.
           </p>
@@ -663,13 +674,127 @@ function AreaLinks() {
   );
 }
 
+const FAQ_ITEMS = [
+  {
+    q: "Ile kosztuje pomoc drogowa w Cychrach?",
+    a: "Ceny zależą od rodzaju usługi i odległości. Holowanie w okolicy Cychr zaczyna się od przystępnych stawek. Zawsze informujemy o koszcie przed przyjazdem. Zadzwoń 789 225 792 po dokładną wycenę."
+  },
+  {
+    q: "Jak szybko dojedziecie na pomoc drogową?",
+    a: "Z naszej bazy w Cychrach przy ul. Słonecznej 3A dojeżdżamy do większości miejscowości w okolicy w 15-30 minut. Czas dojazdu zależy od Twojej lokalizacji i warunków drogowych."
+  },
+  {
+    q: "Czy oferujecie pomoc drogową na autostradzie S3?",
+    a: "Tak, obsługujemy autostradę S3, A2, A12 oraz A10. Mamy odpowiedni sprzęt i doświadczenie do pomocy na drogach szybkiego ruchu, włączając holowanie, mobilną wulkanizację i drobne naprawy."
+  },
+  {
+    q: "Czy pomoc drogowa jest dostępna w nocy i w weekendy?",
+    a: "Tak, pracujemy 24 godziny na dobę, 7 dni w tygodniu, również w święta. Awaria nie wybiera pory - my również. Zawsze możesz zadzwonić pod numer 789 225 792."
+  },
+  {
+    q: "Czy naprawiacie opony na miejscu awarii?",
+    a: "Tak, oferujemy mobilną wulkanizację. Dojeżdżamy z pełnym sprzętem do naprawy i wymiany opon bezpośrednio na miejscu awarii, co często pozwala uniknąć kosztów holowania."
+  },
+  {
+    q: "Jakie pojazdy holujecie?",
+    a: "Holujemy samochody osobowe, dostawcze, busy oraz pojazdy ciężarowe. Posiadamy odpowiedni sprzęt do transportu różnych typów pojazdów, od małych aut osobowych po duże vany i TIR-y."
+  },
+  {
+    q: "Czy macie warsztat stacjonarny?",
+    a: "Tak, nasz warsztat znajduje się w Cychrach przy ul. Słonecznej 3A. Oferujemy pełen zakres napraw mechanicznych, diagnostykę komputerową, serwis zawieszenia, hamulców i klimatyzacji oraz wymianę opon."
+  },
+  {
+    q: "Co zrobić gdy mam awarię na drodze?",
+    a: "Przede wszystkim zachowaj bezpieczeństwo - włącz światła awaryjne i postaw trójkąt. Następnie zadzwoń do nas 789 225 792, podaj swoją lokalizację i rodzaj problemu. Dojedziemy najszybciej jak to możliwe."
+  },
+];
+
+function FAQ() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  return (
+    <section className="relative border-t border-border/60 bg-surface/20 py-20 md:py-28">
+      <div className="mx-auto max-w-4xl px-4 md:px-8">
+        <div className="mb-14 text-center">
+          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Najczęściej zadawane pytania</div>
+          <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
+            Masz pytania? <span className="text-muted-foreground">Mamy odpowiedzi.</span>
+          </h2>
+        </div>
+
+        <div className="space-y-3">
+          {FAQ_ITEMS.map((item, idx) => (
+            <article
+              key={idx}
+              className="overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-primary/40"
+            >
+              <button
+                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
+                className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors"
+              >
+                <h3 className="font-display text-lg font-bold">{item.q}</h3>
+                <ArrowRight
+                  className={`h-5 w-5 shrink-0 text-primary transition-transform ${
+                    openIndex === idx ? 'rotate-90' : ''
+                  }`}
+                />
+              </button>
+              {openIndex === idx && (
+                <div className="border-t border-border px-6 pb-6 pt-4">
+                  <p className="text-muted-foreground leading-relaxed">{item.a}</p>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <p className="text-muted-foreground mb-4">Nie znalazłeś odpowiedzi na swoje pytanie?</p>
+          <a
+            href={TEL}
+            className="inline-flex items-center gap-2 rounded-md bg-[var(--gradient-red)] px-6 py-3 font-semibold text-primary-foreground shadow-[var(--shadow-red)] transition-transform hover:scale-[1.02]"
+          >
+            <Phone className="h-5 w-5" />
+            Zadzwoń 789 225 792
+          </a>
+        </div>
+      </div>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": FAQ_ITEMS.map(item => ({
+            "@type": "Question",
+            "name": item.q,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": item.a
+            }
+          }))
+        })
+      }} />
+    </section>
+  );
+}
+
 function Footer() {
 
   return (
     <footer className="border-t border-border bg-background py-10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground md:flex-row md:px-8">
-        <img src="/logoo.png" alt="CarBoss Tomaszewski – pomoc drogowa 24/7 i warsztat w Cychrach" className="h-10 w-auto" />
-        <div>© {new Date().getFullYear()} Pomoc Drogowa CarBoss — Cychry, Polska. Wszelkie prawa zastrzeżone.</div>
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <div className="flex flex-col items-center justify-between gap-4 text-sm text-muted-foreground md:flex-row">
+          <img src="/logoo.png" alt="CarBoss Tomaszewski – pomoc drogowa 24/7 i warsztat w Cychrach" className="h-10 w-auto" />
+          <div>© {new Date().getFullYear()} Pomoc Drogowa CarBoss — Cychry, Polska. Wszelkie prawa zastrzeżone.</div>
+        </div>
+        <nav className="mt-8 flex flex-wrap justify-center gap-4 text-sm">
+          <Link to="/pomoc-drogowa-cychry" className="hover:text-primary transition-colors">Pomoc Drogowa Cychry</Link>
+          <Link to="/pomoc-drogowa-debno" className="hover:text-primary transition-colors">Pomoc Drogowa Dębno</Link>
+          <Link to="/pomoc-drogowa-kostrzyn-nad-odra" className="hover:text-primary transition-colors">Pomoc Drogowa Kostrzyn</Link>
+          <Link to="/pomoc-drogowa-autostrada-s3" className="hover:text-primary transition-colors">Autostrada S3</Link>
+          <Link to="/polityka-prywatnosci" className="hover:text-primary transition-colors">Polityka Prywatności</Link>
+          <Link to="/regulamin" className="hover:text-primary transition-colors">Regulamin</Link>
+        </nav>
       </div>
     </footer>
   );

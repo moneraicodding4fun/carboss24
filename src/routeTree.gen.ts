@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HolowanieLawetaRouteImport } from './routes/holowanie-laweta'
+import { Route as MobilnaWulkanizacjaRouteImport } from './routes/mobilna-wulkanizacja'
 import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
 import { Route as PomocDrogowaAutostradaS3RouteImport } from './routes/pomoc-drogowa-autostrada-s3'
 import { Route as PomocDrogowaCychryRouteImport } from './routes/pomoc-drogowa-cychry'
@@ -21,6 +23,16 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HolowanieLawetaRoute = HolowanieLawetaRouteImport.update({
+  id: '/holowanie-laweta',
+  path: '/holowanie-laweta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MobilnaWulkanizacjaRoute = MobilnaWulkanizacjaRouteImport.update({
+  id: '/mobilna-wulkanizacja',
+  path: '/mobilna-wulkanizacja',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PolitykaPrywatnosciRoute = PolitykaPrywatnosciRouteImport.update({
@@ -63,6 +75,8 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/holowanie-laweta': typeof HolowanieLawetaRoute
+  '/mobilna-wulkanizacja': typeof MobilnaWulkanizacjaRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
@@ -73,6 +87,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/holowanie-laweta': typeof HolowanieLawetaRoute
+  '/mobilna-wulkanizacja': typeof MobilnaWulkanizacjaRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
@@ -84,6 +100,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/holowanie-laweta': typeof HolowanieLawetaRoute
+  '/mobilna-wulkanizacja': typeof MobilnaWulkanizacjaRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
@@ -96,6 +114,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/holowanie-laweta'
+    | '/mobilna-wulkanizacja'
     | '/polityka-prywatnosci'
     | '/pomoc-drogowa-autostrada-s3'
     | '/pomoc-drogowa-cychry'
@@ -106,6 +126,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/holowanie-laweta'
+    | '/mobilna-wulkanizacja'
     | '/polityka-prywatnosci'
     | '/pomoc-drogowa-autostrada-s3'
     | '/pomoc-drogowa-cychry'
@@ -116,6 +138,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/holowanie-laweta'
+    | '/mobilna-wulkanizacja'
     | '/polityka-prywatnosci'
     | '/pomoc-drogowa-autostrada-s3'
     | '/pomoc-drogowa-cychry'
@@ -127,6 +151,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HolowanieLawetaRoute: typeof HolowanieLawetaRoute
+  MobilnaWulkanizacjaRoute: typeof MobilnaWulkanizacjaRoute
   PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
   PomocDrogowaAutostradaS3Route: typeof PomocDrogowaAutostradaS3Route
   PomocDrogowaCychryRoute: typeof PomocDrogowaCychryRoute
@@ -143,6 +169,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/holowanie-laweta': {
+      id: '/holowanie-laweta'
+      path: '/holowanie-laweta'
+      fullPath: '/holowanie-laweta'
+      preLoaderRoute: typeof HolowanieLawetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mobilna-wulkanizacja': {
+      id: '/mobilna-wulkanizacja'
+      path: '/mobilna-wulkanizacja'
+      fullPath: '/mobilna-wulkanizacja'
+      preLoaderRoute: typeof MobilnaWulkanizacjaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/polityka-prywatnosci': {
@@ -199,6 +239,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HolowanieLawetaRoute: HolowanieLawetaRoute,
+  MobilnaWulkanizacjaRoute: MobilnaWulkanizacjaRoute,
   PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
   PomocDrogowaAutostradaS3Route: PomocDrogowaAutostradaS3Route,
   PomocDrogowaCychryRoute: PomocDrogowaCychryRoute,

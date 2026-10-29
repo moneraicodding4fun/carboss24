@@ -86,8 +86,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "CarBoss Tomaszewski — Pomoc Drogowa 24/7 i Warsztat | Cychry, Dębno" },
       { name: "twitter:description", content: "Całodobowa pomoc drogowa, profesjonalny warsztat samochodowy i wulkanizacja w Cychrach. Szybki dojazd, uczciwe ceny. Zadzwoń: 789 225 792." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b41441f4-55ae-4338-b4dc-f7d53dbe8a25/id-preview-4431468c--5b3437df-f665-48b6-a393-aa52791fa693.lovable.app-1782502455862.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b41441f4-55ae-4338-b4dc-f7d53dbe8a25/id-preview-4431468c--5b3437df-f665-48b6-a393-aa52791fa693.lovable.app-1782502455862.png" },
+      { property: "og:image", content: "https://www.wulkanizacjalaweta24.pl/cb1.jpg" },
+      { name: "twitter:image", content: "https://www.wulkanizacjalaweta24.pl/cb1.jpg" },
     ],
     links: [
       {
@@ -110,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pl">
       <head>
         <HeadContent />
       </head>

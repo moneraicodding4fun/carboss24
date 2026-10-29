@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Host: www.wulkanizacjalaweta24.pl
 Sitemap: https://www.wulkanizacjalaweta24.pl/sitemap.xml

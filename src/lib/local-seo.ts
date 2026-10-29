@@ -23,7 +23,7 @@ export const LOCAL_AREAS: LocalArea[] = [
     cityIn: "w Cychrach",
     title: "Pomoc drogowa Cychry 24/7 — holowanie, warsztat, wulkanizacja",
     description:
-      "Pomoc drogowa 24/7 w Cychrach: holowanie, uruchamianie auta, dowóz paliwa, mobilna wulkanizacja i warsztat przy ul. Słonecznej 3A. Tel. 789 225 792.",
+      "Cychry - Pomoc drogowa 24/7: holowanie, uruchamianie auta, dowóz paliwa, mobilna wulkanizacja i warsztat przy ul. Słonecznej 3A. Tel. 789 225 792.",
     heading: "Pomoc drogowa Cychry — 24 godziny na dobę",
     intro:
       "Nasza baza i warsztat znajdują się przy ul. Słonecznej 3A w Cychrach, dzięki czemu w obrębie miejscowości dojeżdżamy najszybciej. Holujemy samochody osobowe, dostawcze oraz busy, uruchamiamy auta z rozładowanym akumulatorem i naprawiamy opony na miejscu awarii.",
@@ -43,7 +43,7 @@ export const LOCAL_AREAS: LocalArea[] = [
     cityIn: "w Dębnie",
     title: "Pomoc drogowa Dębno 24/7 — laweta, mechanik, opony",
     description:
-      "Całodobowa pomoc drogowa w Dębnie: laweta, mobilny mechanik, wulkanizacja i naprawy. Szybki dojazd z Cychr. Zadzwoń 789 225 792.",
+      "Dębno - Całodobowa pomoc drogowa: laweta, mobilny mechanik, wulkanizacja. Szybki dojazd z Cychr (10 km). Zadzwoń 789 225 792.",
     heading: "Pomoc drogowa Dębno i okolice",
     intro:
       "Dębno obsługujemy całodobowo — od holowania po awarie, których nie da się naprawić na miejscu. Mobilny mechanik dojeżdża z diagnostyką komputerową, a wulkanizacja działa również w terenie, więc często unikasz kosztu holowania.",
@@ -63,7 +63,7 @@ export const LOCAL_AREAS: LocalArea[] = [
     cityIn: "w Kostrzynie nad Odrą",
     title: "Pomoc drogowa Kostrzyn nad Odrą 24/7 — holowanie i serwis",
     description:
-      "Pomoc drogowa Kostrzyn nad Odrą: holowanie 24/7, mobilny mechanik, wulkanizacja, serwis TIR. Dojazd również do granicy. Tel. 789 225 792.",
+      "Kostrzyn nad Odrą - Pomoc drogowa 24/7: holowanie, mobilny mechanik, wulkanizacja, serwis TIR. Dojazd także do granicy. Tel. 789 225 792.",
     heading: "Pomoc drogowa Kostrzyn nad Odrą",
     intro:
       "Kostrzyn nad Odrą i okolice przejścia granicznego obsługujemy całodobowo. Holujemy pojazdy osobowe i dostawcze, pomagamy kierowcom zawodowym oraz podróżnym, którzy stanęli w drodze do lub z Niemiec.",
