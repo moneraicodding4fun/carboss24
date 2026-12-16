@@ -317,6 +317,17 @@ export function LocalAreaPage({ slug }: { slug: string }) {
                   </div>
                 </div>
               </div>
+              {area.slug === "pomoc-drogowa-kostrzyn-nad-odra" && (
+                <div className="mt-6 rounded-lg border border-primary/40 bg-primary/10 p-4 text-sm">
+                  Szukasz samej naprawy lub wymiany opon? Zobacz dedykowaną stronę:{" "}
+                  <Link
+                    to="/wulkanizacja-kostrzyn-nad-odra"
+                    className="font-bold text-primary hover:underline"
+                  >
+                    Wulkanizacja Kostrzyn nad Odrą 24/7 (Mobilna, KSSSE, TIR, cennik) →
+                  </Link>
+                </div>
+              )}
               {area.slug === "pomoc-drogowa-niemcy-a12-a10" && (
                 <div className="mt-6 rounded-lg border border-border bg-surface-elevated p-4 text-sm">
                   🇩🇪 Sie sprechen Deutsch?{" "}

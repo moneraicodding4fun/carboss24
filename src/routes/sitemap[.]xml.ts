@@ -59,6 +59,17 @@ export const Route = createFileRoute("/sitemap.xml")({
             ],
           },
           {
+            path: "/wulkanizacja-kostrzyn-nad-odra",
+            lastmod: SITE_UPDATED_AT,
+            changefreq: "weekly",
+            priority: "0.98",
+            alternates: [
+              { hreflang: "pl-PL", href: `${SITE}/wulkanizacja-kostrzyn-nad-odra` },
+              { hreflang: "de-DE", href: `${SITE}${dePath}` },
+              { hreflang: "x-default", href: `${SITE}/wulkanizacja-kostrzyn-nad-odra` },
+            ],
+          },
+          {
             path: "/cennik",
             lastmod: SITE_UPDATED_AT,
             changefreq: "weekly",

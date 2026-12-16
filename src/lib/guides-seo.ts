@@ -638,6 +638,58 @@ export const DRIVER_GUIDES: DriverGuide[] = [
     relatedServiceSlugs: ["serwis-mobilny-tir", "mobilna-wulkanizacja", "holowanie-laweta"],
     relatedLocalSlugs: ["pomoc-drogowa-autostrada-s3", "pomoc-drogowa-autostrada-a2", "pomoc-drogowa-slubice-swiecko", "pomoc-drogowa-kostrzyn-nad-odra"],
   },
+  {
+    slug: "wulkanizacja-kostrzyn-nad-odra-kiedy-mobilna-kiedy-warsztat",
+    category: "Opony i Wulkanizacja",
+    title: "Wulkanizacja Kostrzyn nad Odrą 24/7 — kiedy wezwać serwis mobilny, a kiedy jechać do warsztatu?",
+    seoTitle: "Wulkanizacja Kostrzyn nad Odrą — mobilna 24/7 czy warsztat? | CarBoss",
+    description:
+      "Złapałeś gumę w Kostrzynie nad Odrą (DK22, DK31, KSSSE, granica Küstrin)? Sprawdź, kiedy działa mobilna wulkanizacja 24/7, ile kosztuje i jak szybko dojeżdżamy.",
+    excerpt:
+      "Kompletny przewodnik dla kierowców z Kostrzyna nad Odrą: gdzie naprawić oponę po 17:00 i w weekend, obsługa TIR w strefie KSSSE oraz sezonowa wymiana opon 20 min od miasta.",
+    publishedAt: "2026-12-16",
+    updatedAt: SITE_UPDATED_AT,
+    readTimeMin: 4,
+    quickAnswer:
+      "W Kostrzynie nad Odrą stacjonarne wulkanizacje zamykają się zwykle o 17:00. Jeśli złapiesz gumę wieczorem, w nocy, w weekend, w strefie KSSSE lub na trasie DK22/DK31/B1, wezwij mobilną wulkanizację CarBoss (789 225 792) — dojeżdżamy z Cychr w 20–25 minut i naprawiamy oponę od 150 zł bez lawety.",
+    sections: [
+      {
+        heading: "1. Najczęstsze miejsca awarii opon w Kostrzynie nad Odrą",
+        paragraphs: [
+          "Kostrzyn nad Odrą łączy ruch przygraniczny przez most w Küstrin-Kietz (DK22 / niemiecka B1), intensywny transport ciężarowy w Kostrzyńsko-Słubickiej Specjalnej Strefie Ekonomicznej (KSSSE) oraz drogi krajowe DK31 i DW132. Wkręty na placach manewrowych, ostre krawężniki przy rondach oraz dziury na dojazdach powodują codziennie przebicia opon w osobówkach, busach i naczepach TIR.",
+          "Zamiast płacić najpierw za lawetę, a potem czekać do rana pod zamkniętym warsztatem, mobilna wulkanizacja rozwiązuje problem bezpośrednio na parkingu w Drzewicach, Warnikach, na Osiedlu Leśnym, przy strefie KSSSE albo na poboczu DK22/DK31.",
+        ],
+        bullets: [
+          "Przebicie na czole bieżnika (gwóźdź, wkręt) — naprawa wulkanizacyjna na miejscu w 20 minut.",
+          "Zapieczone lub obrobione śruby koła — odkręcanie udarowe i montaż koła zapasowego.",
+          "Wystrzał opony w busie lub ciężarówce TIR w KSSSE — serwis mobilny 24/7 bez rozładunku towaru.",
+        ],
+      },
+      {
+        heading: "2. Sezonowa wymiana opon — Kostrzyn nad Odrą i nasz warsztat przy DK31",
+        paragraphs: [
+          "Przy planowanej wymianie opon na zimowe lub letnie warto wcześniej umówić konkretną godzinę. Z Kostrzyna nad Odrą do naszego stacjonarnego serwisu przy ul. Słonecznej 3A w Cychrach dojedziesz w 20 minut prostą drogą DK31 — kompletna wymiana 4 kół z wyważaniem i kontrolą TPMS zaczyna się od 120 zł, a dla flot firmowych w Kostrzynie oferujemy również dojazd mobilny.",
+        ],
+      },
+    ],
+    steps: [
+      { name: "Zatrzymaj się bezpiecznie i sprawdź rozmiar opony", text: "Odczytaj rozmiar z boku opony (np. 205/55 R16 lub 315/70 R22.5) i zrób zdjęcie uszkodzenia." },
+      { name: "Wyślij pinezkę GPS lub zadzwoń 789 225 792", text: "Podaj dzielnicę Kostrzyna (Nowe Miasto, KSSSE, Drzewice, Warniki, granica) — od razu podajemy cenę." },
+      { name: "Naprawa na miejscu w 20–25 min od zgłoszenia", text: "Dojeżdżamy DK31 z Cychr i przywracamy pojazd do jazdy bez wzywania lawety." },
+    ],
+    faqs: [
+      {
+        q: "Czy w Kostrzynie nad Odrą działa wulkanizacja w niedzielę i w nocy?",
+        a: "Tak — mobilna wulkanizacja CarBoss obsługuje Kostrzyn nad Odrą i przejście w Küstrin-Kietz całodobowo 24/7, również w noce, niedziele i święta (tel. 789 225 792).",
+      },
+      {
+        q: "Ile kosztuje naprawa przebitej opony z dojazdem do Kostrzyna nad Odrą?",
+        a: "Interwencja dla auta osobowego zaczyna się od 140–150 zł z dojazdem, dla busa od 200 zł, a dla ciężarówki TIR w strefie KSSSE od 350 zł.",
+      },
+    ],
+    relatedServiceSlugs: ["mobilna-wulkanizacja", "serwis-mobilny-tir", "warsztat-mechaniczny-cychry"],
+    relatedLocalSlugs: ["pomoc-drogowa-kostrzyn-nad-odra", "pomoc-drogowa-niemcy-a12-a10", "pomoc-drogowa-cychry"],
+  },
 ];
 
 export function guideBySlug(slug: string): DriverGuide | undefined {

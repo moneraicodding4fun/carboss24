@@ -143,9 +143,9 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     slug: "mobilna-wulkanizacja",
     shortName: "Mobilna wulkanizacja 24/7",
     badge: "Wulkanizacja z dojazdem — Osobowe, Busy, TIR",
-    title: "Mobilna Wulkanizacja 24/7 — S3, A2, Cychry, Dębno, Gorzów",
+    title: "Mobilna Wulkanizacja 24/7 — Kostrzyn, Cychry, Dębno, S3",
     description:
-      "Mobilna wulkanizacja 24/7: naprawa przebitych opon, wymiana kół na miejscu awarii dla osobówek, busów i TIR. Cychry, Dębno, Kostrzyn, Gorzów, S3, A2. Tel. 789 225 792.",
+      "Mobilna wulkanizacja 24/7 Kostrzyn nad Odrą, Cychry, Dębno, Gorzów, S3 i A2. Naprawa i wymiana opon na miejscu (osobowe, busy, TIR). Tel. 789 225 792.",
     h1: "Mobilna",
     h1Accent: "Wulkanizacja 24/7",
     intro:
@@ -235,9 +235,9 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       "pomoc-drogowa-kostrzyn-nad-odra",
     ],
     relatedGuideSlugs: [
+      "wulkanizacja-kostrzyn-nad-odra-kiedy-mobilna-kiedy-warsztat",
       "przebita-opona-w-trasie-mobilna-wulkanizacja-czy-laweta",
       "kiedy-wymienic-opony-na-zimowe-i-letnie-wulkanizacja",
-      "awaria-tir-lub-busa-na-s3-a2-serwis-mobilny",
     ],
     relatedServiceSlugs: [
       "serwis-mobilny-tir",

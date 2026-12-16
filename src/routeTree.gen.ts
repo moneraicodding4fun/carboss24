@@ -43,6 +43,7 @@ import { Route as SerwisMobilnyTirRouteImport } from './routes/serwis-mobilny-ti
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TransportMaszynILodziRouteImport } from './routes/transport-maszyn-i-lodzi'
 import { Route as WarsztatMechanicznyCychryRouteImport } from './routes/warsztat-mechaniczny-cychry'
+import { Route as WulkanizacjaKostrzynNadOdraRouteImport } from './routes/wulkanizacja-kostrzyn-nad-odra'
 import { Route as WyciaganieZRowuRouteImport } from './routes/wyciaganie-z-rowu'
 import { Route as DePannenhilfeKuestrinFrankfurtOderA12S3RouteImport } from './routes/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
 import { Route as PoradnikIndexRouteImport } from './routes/poradnik/index'
@@ -230,6 +231,12 @@ const WarsztatMechanicznyCychryRoute =
     path: '/warsztat-mechaniczny-cychry',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WulkanizacjaKostrzynNadOdraRoute =
+  WulkanizacjaKostrzynNadOdraRouteImport.update({
+    id: '/wulkanizacja-kostrzyn-nad-odra',
+    path: '/wulkanizacja-kostrzyn-nad-odra',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WyciaganieZRowuRoute = WyciaganieZRowuRouteImport.update({
   id: '/wyciaganie-z-rowu',
   path: '/wyciaganie-z-rowu',
@@ -287,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transport-maszyn-i-lodzi': typeof TransportMaszynILodziRoute
   '/warsztat-mechaniczny-cychry': typeof WarsztatMechanicznyCychryRoute
+  '/wulkanizacja-kostrzyn-nad-odra': typeof WulkanizacjaKostrzynNadOdraRoute
   '/wyciaganie-z-rowu': typeof WyciaganieZRowuRoute
   '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3': typeof DePannenhilfeKuestrinFrankfurtOderA12S3Route
   '/poradnik/$slug': typeof PoradnikSlugRoute
@@ -327,6 +335,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transport-maszyn-i-lodzi': typeof TransportMaszynILodziRoute
   '/warsztat-mechaniczny-cychry': typeof WarsztatMechanicznyCychryRoute
+  '/wulkanizacja-kostrzyn-nad-odra': typeof WulkanizacjaKostrzynNadOdraRoute
   '/wyciaganie-z-rowu': typeof WyciaganieZRowuRoute
   '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3': typeof DePannenhilfeKuestrinFrankfurtOderA12S3Route
   '/poradnik/$slug': typeof PoradnikSlugRoute
@@ -368,6 +377,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/transport-maszyn-i-lodzi': typeof TransportMaszynILodziRoute
   '/warsztat-mechaniczny-cychry': typeof WarsztatMechanicznyCychryRoute
+  '/wulkanizacja-kostrzyn-nad-odra': typeof WulkanizacjaKostrzynNadOdraRoute
   '/wyciaganie-z-rowu': typeof WyciaganieZRowuRoute
   '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3': typeof DePannenhilfeKuestrinFrankfurtOderA12S3Route
   '/poradnik/$slug': typeof PoradnikSlugRoute
@@ -410,6 +420,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/transport-maszyn-i-lodzi'
     | '/warsztat-mechaniczny-cychry'
+    | '/wulkanizacja-kostrzyn-nad-odra'
     | '/wyciaganie-z-rowu'
     | '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
     | '/poradnik/$slug'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/transport-maszyn-i-lodzi'
     | '/warsztat-mechaniczny-cychry'
+    | '/wulkanizacja-kostrzyn-nad-odra'
     | '/wyciaganie-z-rowu'
     | '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
     | '/poradnik/$slug'
@@ -490,6 +502,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/transport-maszyn-i-lodzi'
     | '/warsztat-mechaniczny-cychry'
+    | '/wulkanizacja-kostrzyn-nad-odra'
     | '/wyciaganie-z-rowu'
     | '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
     | '/poradnik/$slug'
@@ -531,6 +544,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TransportMaszynILodziRoute: typeof TransportMaszynILodziRoute
   WarsztatMechanicznyCychryRoute: typeof WarsztatMechanicznyCychryRoute
+  WulkanizacjaKostrzynNadOdraRoute: typeof WulkanizacjaKostrzynNadOdraRoute
   WyciaganieZRowuRoute: typeof WyciaganieZRowuRoute
   DePannenhilfeKuestrinFrankfurtOderA12S3Route: typeof DePannenhilfeKuestrinFrankfurtOderA12S3Route
   PoradnikSlugRoute: typeof PoradnikSlugRoute
@@ -777,6 +791,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WarsztatMechanicznyCychryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wulkanizacja-kostrzyn-nad-odra': {
+      id: '/wulkanizacja-kostrzyn-nad-odra'
+      path: '/wulkanizacja-kostrzyn-nad-odra'
+      fullPath: '/wulkanizacja-kostrzyn-nad-odra'
+      preLoaderRoute: typeof WulkanizacjaKostrzynNadOdraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wyciaganie-z-rowu': {
       id: '/wyciaganie-z-rowu'
       path: '/wyciaganie-z-rowu'
@@ -845,6 +866,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TransportMaszynILodziRoute: TransportMaszynILodziRoute,
   WarsztatMechanicznyCychryRoute: WarsztatMechanicznyCychryRoute,
+  WulkanizacjaKostrzynNadOdraRoute: WulkanizacjaKostrzynNadOdraRoute,
   WyciaganieZRowuRoute: WyciaganieZRowuRoute,
   DePannenhilfeKuestrinFrankfurtOderA12S3Route:
     DePannenhilfeKuestrinFrankfurtOderA12S3Route,

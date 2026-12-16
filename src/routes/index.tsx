@@ -509,16 +509,27 @@ function AreaLinks() {
           ))}
         </div>
 
-        <div className="mt-5 rounded-lg border border-border bg-surface px-5 py-4 text-sm text-muted-foreground">
-          🇩🇪 <strong className="text-foreground">Panne an der Grenze oder in Polen?</strong>{" "}
-          <Link
-            to="/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3"
-            hrefLang="de"
-            className="font-semibold text-primary hover:underline"
-          >
-            24/7 Pannenhilfe &amp; Abschleppdienst auf Deutsch (Küstrin, Frankfurt/Oder, A12, A10,
-            A2, S3) →
-          </Link>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          <div className="rounded-lg border border-primary/40 bg-surface px-5 py-4 text-sm text-muted-foreground">
+            🛞 <strong className="text-foreground">Szukasz serwisu opon w Kostrzynie?</strong>{" "}
+            <Link
+              to="/wulkanizacja-kostrzyn-nad-odra"
+              className="font-semibold text-primary hover:underline"
+            >
+              Wulkanizacja Kostrzyn nad Odrą 24/7 — mobilna wymiana i naprawa opon (osobowe, KSSSE, TIR) →
+            </Link>
+          </div>
+          <div className="rounded-lg border border-border bg-surface px-5 py-4 text-sm text-muted-foreground">
+            🇩🇪 <strong className="text-foreground">Panne an der Grenze oder in Polen?</strong>{" "}
+            <Link
+              to="/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3"
+              hrefLang="de"
+              className="font-semibold text-primary hover:underline"
+            >
+              24/7 Pannenhilfe &amp; Abschleppdienst auf Deutsch (Küstrin, Frankfurt/Oder, A12, A10,
+              A2, S3) →
+            </Link>
+          </div>
         </div>
       </div>
     </section>

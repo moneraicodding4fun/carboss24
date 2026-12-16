@@ -123,13 +123,21 @@ export function ServicePillarPage({ slug }: { slug: string }) {
                   <p key={idx}>{p}</p>
                 ))}
               </div>
-              <div className="mt-6">
+              <div className="mt-6 flex flex-wrap gap-5">
                 <Link
                   to="/cennik"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                 >
                   Sprawdź pełny cennik i kalkulator szacunkowy 2026 <ArrowRight className="h-4 w-4" />
                 </Link>
+                {slug === "mobilna-wulkanizacja" && (
+                  <Link
+                    to="/wulkanizacja-kostrzyn-nad-odra"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary hover:underline"
+                  >
+                    Wulkanizacja Kostrzyn nad Odrą 24/7 (KSSSE / Granica) <ArrowRight className="h-4 w-4 text-primary" />
+                  </Link>
+                )}
               </div>
             </div>
 

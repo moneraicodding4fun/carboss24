@@ -39,6 +39,7 @@ export function generateLlmsTxt(): string {
     ``,
     `## Główne strony i narzędzia`,
     `- [Strona główna — Pomoc Drogowa 24/7 i Warsztat](${SITE}/)`,
+    `- [Wulkanizacja Kostrzyn nad Odrą 24/7 — Mobilna Naprawa i Wymiana Opon (Osobowe, Busy, TIR, KSSSE, Granica)](${SITE}/wulkanizacja-kostrzyn-nad-odra)`,
     `- [Cennik 2026 + Kalkulator Kosztu Lawety i Czasu Dojazdu](${SITE}/cennik)`,
     `- [Obszar działania — 16 miast, przejść granicznych i tras S3/A2/A12](${SITE}/obszar-dzialania)`,
     `- [Poradnik kierowcy — 12 ekspertów i instrukcji S3/A2/OC/Awarie](${SITE}/poradnik)`,
@@ -46,7 +47,8 @@ export function generateLlmsTxt(): string {
     `- [Kontakt 24/7 — Telefon, WhatsApp GPS, SMS GPS, Mapa](${SITE}/kontakt)`,
     `- [Pannenhilfe & Abschleppdienst 24/7 (Deutsch — Küstrin, Frankfurt/Oder, A12, S3)](${SITE}/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3)`,
     ``,
-    `## Dedykowane strony usługowe (8 filarów CarBoss)`,
+    `## Dedykowane strony usługowe (8 filarów CarBoss + Wulkanizacja Kostrzyn)`,
+    `- **Wulkanizacja Kostrzyn nad Odrą 24/7** (${SITE}/wulkanizacja-kostrzyn-nad-odra): Mobilna wulkanizacja 24/7 z dojazdem do Kostrzyna nad Odrą (20–25 min trasą DK31 z Cychr): Centrum, Nowe Miasto, Osiedle Leśne, Drzewice, Warniki, Szumiłowo, strefa KSSSE, DK22, DK31, DW132 oraz Küstrin-Kietz (B1). Naprawa przebitych opon osobowe od 150 zł, wymiana koła od 140 zł, busy od 200 zł, wulkanizacja TIR od 350 zł, stacjonarna wymiana 4 opon w Cychrach od 120 zł.`,
     ...SERVICE_PILLARS.map(
       (s) => `- **${s.shortName}** (${SITE}/${s.slug}): ${s.description} (${s.priceHint})`,
     ),

@@ -215,6 +215,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/wulkanizacja-kostrzyn-nad-odra"
+                  className="font-semibold text-foreground transition-colors hover:text-primary"
+                >
+                  Wulkanizacja Kostrzyn nad Odrą 24/7
+                </Link>
+              </li>
             </ul>
           </div>
 
