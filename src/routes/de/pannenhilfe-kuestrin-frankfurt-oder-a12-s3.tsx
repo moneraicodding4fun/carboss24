@@ -44,9 +44,9 @@ export const Route = createFileRoute("/de/pannenhilfe-kuestrin-frankfurt-oder-a1
   head: () =>
     buildPageHead({
       path: "/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3",
-      title: "Pannenhilfe & Abschleppdienst 24/7 — A12, Küstrin, Frankfurt (Oder), S3, A2",
+      title: "Pannenhilfe 24/7 — A12, Küstrin, Frankfurt (Oder), S3, A2",
       description:
-        "24/7 Abschleppdienst, Pannenhilfe & mobiler Reifenservice an der deutsch-polnischen Grenze: Küstrin-Kietz, Frankfurt (Oder), A12, A10, B1, A2 Świecko & S3. Notruf: +48 789 225 792.",
+        "24/7 Abschleppdienst, Pannenhilfe & mobiler Reifenservice (PKW/LKW): Küstrin-Kietz, Frankfurt (Oder), A12, A10, A2 Świecko & S3. Notruf: +48 789 225 792.",
       locale: "de_DE",
       geoRegion: "DE-BB",
       geoPlacename: "Frankfurt (Oder), Küstrin-Kietz, A12, A10",

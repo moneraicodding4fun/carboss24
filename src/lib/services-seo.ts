@@ -251,7 +251,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     badge: "Stacjonarny Serwis — ul. Słoneczna 3A, Cychry",
     title: "Warsztat Samochodowy Cychry, Dębno — Mechanik, Opony, Diagnostyka",
     description:
-      "Profesjonalny warsztat samochodowy i wulkanizacja przy ul. Słonecznej 3A w Cychrach (gm. Dębno). Diagnostyka OBD, silnik, rozrząd, hamulce, zawieszenie, klimatyzacja. Tel. 789 225 792.",
+      "Warsztat samochodowy i wulkanizacja Cychry, ul. Słoneczna 3A (gm. Dębno). Diagnostyka OBD, silnik, rozrząd, hamulce, zawieszenie, klima. Tel. 789 225 792.",
     h1: "Warsztat Mechaniczny",
     h1Accent: "Cychry & Dębno",
     intro:
@@ -675,7 +675,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     badge: "0 zł dla poszkodowanego — Rozliczenie Bezgotówkowe",
     title: "Holowanie z OC Sprawcy 24/7 — Bezgotówkowo | CarBoss",
     description:
-      "Bezgotówkowe holowanie powypadkowe z OC sprawcy kolizji 24/7. Nie płacisz z własnej kieszeni — pełna faktura VAT i dokumentacja. Cychry, Dębno, Gorzów, Kostrzyn, S3, A2. Tel. 789 225 792.",
+      "Bezgotówkowe holowanie z OC sprawcy kolizji 24/7 — 0 zł dla poszkodowanego. Faktura VAT, Cychry, Dębno, Gorzów Wlkp., Kostrzyn, S3, A2. Tel. 789 225 792.",
     h1: "Holowanie z",
     h1Accent: "OC Sprawcy 24/7",
     intro:

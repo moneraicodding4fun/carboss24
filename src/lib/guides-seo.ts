@@ -520,11 +520,22 @@ export const DRIVER_GUIDES: DriverGuide[] = [
           "Stan zaworów gumowych oraz czujników TPMS i dokręcanie kół kluczem dynamometrycznym.",
         ],
       },
+      {
+        heading: "3. Ciśnienie w oponach, rotacja kół i przechowywanie poza sezonem",
+        paragraphs: [
+          "Przy spadku temperatury z +20°C do 0°C ciśnienie w oponach spada samoistnie o ok. 0,2 bara, co zwiększa spalanie i wydłuża drogę hamowania. Warto kontrolować ciśnienie raz w miesiącu na zimnych kołach, zgodnie z wlepką na słupku B lub klapce wlewu paliwa.",
+          "Aby cały komplet zużywał się równomiernie, przy każdej sezonowej wymianie stosujemy rotację opon przód–tył (z zachowaniem kierunku toczenia opon kierunkowych). Jeśli zdejmujesz opony bez felg, przechowuj je pionowo w chłodnym, ciemnym i suchym miejscu; kompletne koła na felgach najlepiej układać poziomo w stosie lub wieszać na hakach.",
+        ],
+      },
     ],
     faqs: [
       {
         q: "Ile kosztuje sezonowa wymiana opon w Cychrach?",
         a: "Kompletna sezonowa wymiana 4 opon z wyważaniem w naszym warsztacie w Cychrach (ul. Słoneczna 3A) zaczyna się od 120 zł. Zadzwoń 789 225 792, aby umówić dogodną godzinę.",
+      },
+      {
+        q: "Czy przy wymianie opon obsługujecie czujniki ciśnienia TPMS i felgi aluminiowe?",
+        a: "Tak — bezpiecznie demontujemy i montujemy opony na felgach stalowych i aluminiowych z czujnikami TPMS, sprawdzamy szczelność zaworów i dokręcamy śruby kluczem dynamometrycznym.",
       },
     ],
     relatedServiceSlugs: ["warsztat-mechaniczny-cychry", "mobilna-wulkanizacja"],
@@ -563,11 +574,22 @@ export const DRIVER_GUIDES: DriverGuide[] = [
           "Zadzwoń głosowo pod 789 225 792 (połączenie głosowe działa nawet przy 1 kresce zasięgu!) i podaj numer drogi (np. S3, A2, DK31, DW132), kierunek jazdy oraz numer z najbliższego słupka hektometrowego na poboczu.",
         ],
       },
+      {
+        heading: "4. Jak odczytać słupek hektometrowy na S3, A2 i drogach krajowych?",
+        paragraphs: [
+          "Co 100 metrów przy prawej krawędzi drogi ekspresowej S3, autostrady A2 oraz dróg krajowych (DK22, DK23, DK26, DK31) stoją biało-czerwone słupki pikietażowe. Na samej górze znajduje się numer drogi (np. S3 lub 31), poniżej na czerwonym lub białym tle numer kilometra (np. 94), a na dole pojedyncza cyfra oznaczająca setki metrów (np. 5 oznacza 94,5 km).",
+          "Przekazanie nam tej liczby wraz z kierunkiem jazdy (np. „S3 km 94,5 w stronę Szczecina” albo „A2 km 18,2 na Poznań”) gwarantuje, że laweta lub mobilna wulkanizacja wjedzie na właściwą jezdnię najbliższym węzłem bez konieczności nadrabiania kilkunastu kilometrów do kolejnego zjazdu.",
+        ],
+      },
     ],
     faqs: [
       {
         q: "Czy na drodze ekspresowej S3 sama pinezka GPS wystarczy?",
         a: "Pinezka GPS pokazuje bardzo dokładnie miejsce, ale przy drodze dwujezdniowej (S3, A2, A12) zawsze dopisz lub powiedz przez telefon kierunek jazdy (np. „w stronę Szczecina” albo „na Berlin”).",
+      },
+      {
+        q: "Czy wysłanie pinezki GPS przez przycisk na stronie jest bezpieczne i darmowe?",
+        a: "Tak — funkcja działa wyłącznie po Twoim kliknięciu i jednorazowej zgodzie przeglądarki, niczego nie śledzi w tle i jedynie wstawia link Google Maps do Twojej wiadomości WhatsApp lub SMS.",
       },
     ],
     relatedServiceSlugs: ["holowanie-laweta", "wyciaganie-z-rowu", "mobilna-wulkanizacja"],
