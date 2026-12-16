@@ -10,19 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AwaryjneOdpalanieDowozPaliwaRouteImport } from './routes/awaryjne-odpalanie-dowoz-paliwa'
+import { Route as CennikRouteImport } from './routes/cennik'
+import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as HolowanieLawetaRouteImport } from './routes/holowanie-laweta'
+import { Route as HolowanieZOcSprawcyRouteImport } from './routes/holowanie-z-oc-sprawcy'
+import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MobilnaWulkanizacjaRouteImport } from './routes/mobilna-wulkanizacja'
+import { Route as ONasRouteImport } from './routes/o-nas'
+import { Route as ObszarDzialaniaRouteImport } from './routes/obszar-dzialania'
 import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
+import { Route as PomocDrogowaAutostradaA2RouteImport } from './routes/pomoc-drogowa-autostrada-a2'
 import { Route as PomocDrogowaAutostradaS3RouteImport } from './routes/pomoc-drogowa-autostrada-s3'
+import { Route as PomocDrogowaBarlinekRouteImport } from './routes/pomoc-drogowa-barlinek'
+import { Route as PomocDrogowaChojnaRouteImport } from './routes/pomoc-drogowa-chojna'
 import { Route as PomocDrogowaCychryRouteImport } from './routes/pomoc-drogowa-cychry'
 import { Route as PomocDrogowaDebnoRouteImport } from './routes/pomoc-drogowa-debno'
+import { Route as PomocDrogowaGorzowWielkopolskiRouteImport } from './routes/pomoc-drogowa-gorzow-wielkopolski'
 import { Route as PomocDrogowaKostrzynNadOdraRouteImport } from './routes/pomoc-drogowa-kostrzyn-nad-odra'
+import { Route as PomocDrogowaMieszkowiceBoleszkowiceRouteImport } from './routes/pomoc-drogowa-mieszkowice-boleszkowice'
+import { Route as PomocDrogowaMorynCedyniaOsinowDolnyRouteImport } from './routes/pomoc-drogowa-moryn-cedynia-osinow-dolny'
+import { Route as PomocDrogowaMysliborzRouteImport } from './routes/pomoc-drogowa-mysliborz'
+import { Route as PomocDrogowaNiemcyA12A10RouteImport } from './routes/pomoc-drogowa-niemcy-a12-a10'
+import { Route as PomocDrogowaPyrzyceLipianyRouteImport } from './routes/pomoc-drogowa-pyrzyce-lipiany'
+import { Route as PomocDrogowaRzepinOsnoLubuskieRouteImport } from './routes/pomoc-drogowa-rzepin-osno-lubuskie'
+import { Route as PomocDrogowaSlubiceSwieckoRouteImport } from './routes/pomoc-drogowa-slubice-swiecko'
+import { Route as PomocDrogowaWitnicaRouteImport } from './routes/pomoc-drogowa-witnica'
 import { Route as RegulaminRouteImport } from './routes/regulamin'
+import { Route as SerwisMobilnyTirRouteImport } from './routes/serwis-mobilny-tir'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TransportMaszynILodziRouteImport } from './routes/transport-maszyn-i-lodzi'
+import { Route as WarsztatMechanicznyCychryRouteImport } from './routes/warsztat-mechaniczny-cychry'
+import { Route as WyciaganieZRowuRouteImport } from './routes/wyciaganie-z-rowu'
+import { Route as DePannenhilfeKuestrinFrankfurtOderA12S3RouteImport } from './routes/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
+import { Route as PoradnikIndexRouteImport } from './routes/poradnik/index'
+import { Route as PoradnikSlugRouteImport } from './routes/poradnik/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AwaryjneOdpalanieDowozPaliwaRoute =
+  AwaryjneOdpalanieDowozPaliwaRouteImport.update({
+    id: '/awaryjne-odpalanie-dowoz-paliwa',
+    path: '/awaryjne-odpalanie-dowoz-paliwa',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CennikRoute = CennikRouteImport.update({
+  id: '/cennik',
+  path: '/cennik',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
+  id: '/feed.xml',
+  path: '/feed.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HolowanieLawetaRoute = HolowanieLawetaRouteImport.update({
@@ -30,9 +74,39 @@ const HolowanieLawetaRoute = HolowanieLawetaRouteImport.update({
   path: '/holowanie-laweta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HolowanieZOcSprawcyRoute = HolowanieZOcSprawcyRouteImport.update({
+  id: '/holowanie-z-oc-sprawcy',
+  path: '/holowanie-z-oc-sprawcy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontaktRoute = KontaktRouteImport.update({
+  id: '/kontakt',
+  path: '/kontakt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MobilnaWulkanizacjaRoute = MobilnaWulkanizacjaRouteImport.update({
   id: '/mobilna-wulkanizacja',
   path: '/mobilna-wulkanizacja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ONasRoute = ONasRouteImport.update({
+  id: '/o-nas',
+  path: '/o-nas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObszarDzialaniaRoute = ObszarDzialaniaRouteImport.update({
+  id: '/obszar-dzialania',
+  path: '/obszar-dzialania',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PolitykaPrywatnosciRoute = PolitykaPrywatnosciRouteImport.update({
@@ -40,12 +114,28 @@ const PolitykaPrywatnosciRoute = PolitykaPrywatnosciRouteImport.update({
   path: '/polityka-prywatnosci',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PomocDrogowaAutostradaA2Route =
+  PomocDrogowaAutostradaA2RouteImport.update({
+    id: '/pomoc-drogowa-autostrada-a2',
+    path: '/pomoc-drogowa-autostrada-a2',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PomocDrogowaAutostradaS3Route =
   PomocDrogowaAutostradaS3RouteImport.update({
     id: '/pomoc-drogowa-autostrada-s3',
     path: '/pomoc-drogowa-autostrada-s3',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PomocDrogowaBarlinekRoute = PomocDrogowaBarlinekRouteImport.update({
+  id: '/pomoc-drogowa-barlinek',
+  path: '/pomoc-drogowa-barlinek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PomocDrogowaChojnaRoute = PomocDrogowaChojnaRouteImport.update({
+  id: '/pomoc-drogowa-chojna',
+  path: '/pomoc-drogowa-chojna',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PomocDrogowaCychryRoute = PomocDrogowaCychryRouteImport.update({
   id: '/pomoc-drogowa-cychry',
   path: '/pomoc-drogowa-cychry',
@@ -56,15 +146,72 @@ const PomocDrogowaDebnoRoute = PomocDrogowaDebnoRouteImport.update({
   path: '/pomoc-drogowa-debno',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PomocDrogowaGorzowWielkopolskiRoute =
+  PomocDrogowaGorzowWielkopolskiRouteImport.update({
+    id: '/pomoc-drogowa-gorzow-wielkopolski',
+    path: '/pomoc-drogowa-gorzow-wielkopolski',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PomocDrogowaKostrzynNadOdraRoute =
   PomocDrogowaKostrzynNadOdraRouteImport.update({
     id: '/pomoc-drogowa-kostrzyn-nad-odra',
     path: '/pomoc-drogowa-kostrzyn-nad-odra',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PomocDrogowaMieszkowiceBoleszkowiceRoute =
+  PomocDrogowaMieszkowiceBoleszkowiceRouteImport.update({
+    id: '/pomoc-drogowa-mieszkowice-boleszkowice',
+    path: '/pomoc-drogowa-mieszkowice-boleszkowice',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PomocDrogowaMorynCedyniaOsinowDolnyRoute =
+  PomocDrogowaMorynCedyniaOsinowDolnyRouteImport.update({
+    id: '/pomoc-drogowa-moryn-cedynia-osinow-dolny',
+    path: '/pomoc-drogowa-moryn-cedynia-osinow-dolny',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PomocDrogowaMysliborzRoute = PomocDrogowaMysliborzRouteImport.update({
+  id: '/pomoc-drogowa-mysliborz',
+  path: '/pomoc-drogowa-mysliborz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PomocDrogowaNiemcyA12A10Route =
+  PomocDrogowaNiemcyA12A10RouteImport.update({
+    id: '/pomoc-drogowa-niemcy-a12-a10',
+    path: '/pomoc-drogowa-niemcy-a12-a10',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PomocDrogowaPyrzyceLipianyRoute =
+  PomocDrogowaPyrzyceLipianyRouteImport.update({
+    id: '/pomoc-drogowa-pyrzyce-lipiany',
+    path: '/pomoc-drogowa-pyrzyce-lipiany',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PomocDrogowaRzepinOsnoLubuskieRoute =
+  PomocDrogowaRzepinOsnoLubuskieRouteImport.update({
+    id: '/pomoc-drogowa-rzepin-osno-lubuskie',
+    path: '/pomoc-drogowa-rzepin-osno-lubuskie',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PomocDrogowaSlubiceSwieckoRoute =
+  PomocDrogowaSlubiceSwieckoRouteImport.update({
+    id: '/pomoc-drogowa-slubice-swiecko',
+    path: '/pomoc-drogowa-slubice-swiecko',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PomocDrogowaWitnicaRoute = PomocDrogowaWitnicaRouteImport.update({
+  id: '/pomoc-drogowa-witnica',
+  path: '/pomoc-drogowa-witnica',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegulaminRoute = RegulaminRouteImport.update({
   id: '/regulamin',
   path: '/regulamin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SerwisMobilnyTirRoute = SerwisMobilnyTirRouteImport.update({
+  id: '/serwis-mobilny-tir',
+  path: '/serwis-mobilny-tir',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -72,94 +219,322 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TransportMaszynILodziRoute = TransportMaszynILodziRouteImport.update({
+  id: '/transport-maszyn-i-lodzi',
+  path: '/transport-maszyn-i-lodzi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WarsztatMechanicznyCychryRoute =
+  WarsztatMechanicznyCychryRouteImport.update({
+    id: '/warsztat-mechaniczny-cychry',
+    path: '/warsztat-mechaniczny-cychry',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WyciaganieZRowuRoute = WyciaganieZRowuRouteImport.update({
+  id: '/wyciaganie-z-rowu',
+  path: '/wyciaganie-z-rowu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DePannenhilfeKuestrinFrankfurtOderA12S3Route =
+  DePannenhilfeKuestrinFrankfurtOderA12S3RouteImport.update({
+    id: '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3',
+    path: '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PoradnikIndexRoute = PoradnikIndexRouteImport.update({
+  id: '/poradnik/',
+  path: '/poradnik/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoradnikSlugRoute = PoradnikSlugRouteImport.update({
+  id: '/poradnik/$slug',
+  path: '/poradnik/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/awaryjne-odpalanie-dowoz-paliwa': typeof AwaryjneOdpalanieDowozPaliwaRoute
+  '/cennik': typeof CennikRoute
+  '/feed.xml': typeof FeedDotxmlRoute
   '/holowanie-laweta': typeof HolowanieLawetaRoute
+  '/holowanie-z-oc-sprawcy': typeof HolowanieZOcSprawcyRoute
+  '/kontakt': typeof KontaktRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mobilna-wulkanizacja': typeof MobilnaWulkanizacjaRoute
+  '/o-nas': typeof ONasRoute
+  '/obszar-dzialania': typeof ObszarDzialaniaRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/pomoc-drogowa-autostrada-a2': typeof PomocDrogowaAutostradaA2Route
   '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
+  '/pomoc-drogowa-barlinek': typeof PomocDrogowaBarlinekRoute
+  '/pomoc-drogowa-chojna': typeof PomocDrogowaChojnaRoute
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
   '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
+  '/pomoc-drogowa-gorzow-wielkopolski': typeof PomocDrogowaGorzowWielkopolskiRoute
   '/pomoc-drogowa-kostrzyn-nad-odra': typeof PomocDrogowaKostrzynNadOdraRoute
+  '/pomoc-drogowa-mieszkowice-boleszkowice': typeof PomocDrogowaMieszkowiceBoleszkowiceRoute
+  '/pomoc-drogowa-moryn-cedynia-osinow-dolny': typeof PomocDrogowaMorynCedyniaOsinowDolnyRoute
+  '/pomoc-drogowa-mysliborz': typeof PomocDrogowaMysliborzRoute
+  '/pomoc-drogowa-niemcy-a12-a10': typeof PomocDrogowaNiemcyA12A10Route
+  '/pomoc-drogowa-pyrzyce-lipiany': typeof PomocDrogowaPyrzyceLipianyRoute
+  '/pomoc-drogowa-rzepin-osno-lubuskie': typeof PomocDrogowaRzepinOsnoLubuskieRoute
+  '/pomoc-drogowa-slubice-swiecko': typeof PomocDrogowaSlubiceSwieckoRoute
+  '/pomoc-drogowa-witnica': typeof PomocDrogowaWitnicaRoute
   '/regulamin': typeof RegulaminRoute
+  '/serwis-mobilny-tir': typeof SerwisMobilnyTirRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/transport-maszyn-i-lodzi': typeof TransportMaszynILodziRoute
+  '/warsztat-mechaniczny-cychry': typeof WarsztatMechanicznyCychryRoute
+  '/wyciaganie-z-rowu': typeof WyciaganieZRowuRoute
+  '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3': typeof DePannenhilfeKuestrinFrankfurtOderA12S3Route
+  '/poradnik/$slug': typeof PoradnikSlugRoute
+  '/poradnik/': typeof PoradnikIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/awaryjne-odpalanie-dowoz-paliwa': typeof AwaryjneOdpalanieDowozPaliwaRoute
+  '/cennik': typeof CennikRoute
+  '/feed.xml': typeof FeedDotxmlRoute
   '/holowanie-laweta': typeof HolowanieLawetaRoute
+  '/holowanie-z-oc-sprawcy': typeof HolowanieZOcSprawcyRoute
+  '/kontakt': typeof KontaktRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mobilna-wulkanizacja': typeof MobilnaWulkanizacjaRoute
+  '/o-nas': typeof ONasRoute
+  '/obszar-dzialania': typeof ObszarDzialaniaRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/pomoc-drogowa-autostrada-a2': typeof PomocDrogowaAutostradaA2Route
   '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
+  '/pomoc-drogowa-barlinek': typeof PomocDrogowaBarlinekRoute
+  '/pomoc-drogowa-chojna': typeof PomocDrogowaChojnaRoute
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
   '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
+  '/pomoc-drogowa-gorzow-wielkopolski': typeof PomocDrogowaGorzowWielkopolskiRoute
   '/pomoc-drogowa-kostrzyn-nad-odra': typeof PomocDrogowaKostrzynNadOdraRoute
+  '/pomoc-drogowa-mieszkowice-boleszkowice': typeof PomocDrogowaMieszkowiceBoleszkowiceRoute
+  '/pomoc-drogowa-moryn-cedynia-osinow-dolny': typeof PomocDrogowaMorynCedyniaOsinowDolnyRoute
+  '/pomoc-drogowa-mysliborz': typeof PomocDrogowaMysliborzRoute
+  '/pomoc-drogowa-niemcy-a12-a10': typeof PomocDrogowaNiemcyA12A10Route
+  '/pomoc-drogowa-pyrzyce-lipiany': typeof PomocDrogowaPyrzyceLipianyRoute
+  '/pomoc-drogowa-rzepin-osno-lubuskie': typeof PomocDrogowaRzepinOsnoLubuskieRoute
+  '/pomoc-drogowa-slubice-swiecko': typeof PomocDrogowaSlubiceSwieckoRoute
+  '/pomoc-drogowa-witnica': typeof PomocDrogowaWitnicaRoute
   '/regulamin': typeof RegulaminRoute
+  '/serwis-mobilny-tir': typeof SerwisMobilnyTirRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/transport-maszyn-i-lodzi': typeof TransportMaszynILodziRoute
+  '/warsztat-mechaniczny-cychry': typeof WarsztatMechanicznyCychryRoute
+  '/wyciaganie-z-rowu': typeof WyciaganieZRowuRoute
+  '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3': typeof DePannenhilfeKuestrinFrankfurtOderA12S3Route
+  '/poradnik/$slug': typeof PoradnikSlugRoute
+  '/poradnik': typeof PoradnikIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/awaryjne-odpalanie-dowoz-paliwa': typeof AwaryjneOdpalanieDowozPaliwaRoute
+  '/cennik': typeof CennikRoute
+  '/feed.xml': typeof FeedDotxmlRoute
   '/holowanie-laweta': typeof HolowanieLawetaRoute
+  '/holowanie-z-oc-sprawcy': typeof HolowanieZOcSprawcyRoute
+  '/kontakt': typeof KontaktRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mobilna-wulkanizacja': typeof MobilnaWulkanizacjaRoute
+  '/o-nas': typeof ONasRoute
+  '/obszar-dzialania': typeof ObszarDzialaniaRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/pomoc-drogowa-autostrada-a2': typeof PomocDrogowaAutostradaA2Route
   '/pomoc-drogowa-autostrada-s3': typeof PomocDrogowaAutostradaS3Route
+  '/pomoc-drogowa-barlinek': typeof PomocDrogowaBarlinekRoute
+  '/pomoc-drogowa-chojna': typeof PomocDrogowaChojnaRoute
   '/pomoc-drogowa-cychry': typeof PomocDrogowaCychryRoute
   '/pomoc-drogowa-debno': typeof PomocDrogowaDebnoRoute
+  '/pomoc-drogowa-gorzow-wielkopolski': typeof PomocDrogowaGorzowWielkopolskiRoute
   '/pomoc-drogowa-kostrzyn-nad-odra': typeof PomocDrogowaKostrzynNadOdraRoute
+  '/pomoc-drogowa-mieszkowice-boleszkowice': typeof PomocDrogowaMieszkowiceBoleszkowiceRoute
+  '/pomoc-drogowa-moryn-cedynia-osinow-dolny': typeof PomocDrogowaMorynCedyniaOsinowDolnyRoute
+  '/pomoc-drogowa-mysliborz': typeof PomocDrogowaMysliborzRoute
+  '/pomoc-drogowa-niemcy-a12-a10': typeof PomocDrogowaNiemcyA12A10Route
+  '/pomoc-drogowa-pyrzyce-lipiany': typeof PomocDrogowaPyrzyceLipianyRoute
+  '/pomoc-drogowa-rzepin-osno-lubuskie': typeof PomocDrogowaRzepinOsnoLubuskieRoute
+  '/pomoc-drogowa-slubice-swiecko': typeof PomocDrogowaSlubiceSwieckoRoute
+  '/pomoc-drogowa-witnica': typeof PomocDrogowaWitnicaRoute
   '/regulamin': typeof RegulaminRoute
+  '/serwis-mobilny-tir': typeof SerwisMobilnyTirRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/transport-maszyn-i-lodzi': typeof TransportMaszynILodziRoute
+  '/warsztat-mechaniczny-cychry': typeof WarsztatMechanicznyCychryRoute
+  '/wyciaganie-z-rowu': typeof WyciaganieZRowuRoute
+  '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3': typeof DePannenhilfeKuestrinFrankfurtOderA12S3Route
+  '/poradnik/$slug': typeof PoradnikSlugRoute
+  '/poradnik/': typeof PoradnikIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/awaryjne-odpalanie-dowoz-paliwa'
+    | '/cennik'
+    | '/feed.xml'
     | '/holowanie-laweta'
+    | '/holowanie-z-oc-sprawcy'
+    | '/kontakt'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/mobilna-wulkanizacja'
+    | '/o-nas'
+    | '/obszar-dzialania'
     | '/polityka-prywatnosci'
+    | '/pomoc-drogowa-autostrada-a2'
     | '/pomoc-drogowa-autostrada-s3'
+    | '/pomoc-drogowa-barlinek'
+    | '/pomoc-drogowa-chojna'
     | '/pomoc-drogowa-cychry'
     | '/pomoc-drogowa-debno'
+    | '/pomoc-drogowa-gorzow-wielkopolski'
     | '/pomoc-drogowa-kostrzyn-nad-odra'
+    | '/pomoc-drogowa-mieszkowice-boleszkowice'
+    | '/pomoc-drogowa-moryn-cedynia-osinow-dolny'
+    | '/pomoc-drogowa-mysliborz'
+    | '/pomoc-drogowa-niemcy-a12-a10'
+    | '/pomoc-drogowa-pyrzyce-lipiany'
+    | '/pomoc-drogowa-rzepin-osno-lubuskie'
+    | '/pomoc-drogowa-slubice-swiecko'
+    | '/pomoc-drogowa-witnica'
     | '/regulamin'
+    | '/serwis-mobilny-tir'
     | '/sitemap.xml'
+    | '/transport-maszyn-i-lodzi'
+    | '/warsztat-mechaniczny-cychry'
+    | '/wyciaganie-z-rowu'
+    | '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
+    | '/poradnik/$slug'
+    | '/poradnik/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/awaryjne-odpalanie-dowoz-paliwa'
+    | '/cennik'
+    | '/feed.xml'
     | '/holowanie-laweta'
+    | '/holowanie-z-oc-sprawcy'
+    | '/kontakt'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/mobilna-wulkanizacja'
+    | '/o-nas'
+    | '/obszar-dzialania'
     | '/polityka-prywatnosci'
+    | '/pomoc-drogowa-autostrada-a2'
     | '/pomoc-drogowa-autostrada-s3'
+    | '/pomoc-drogowa-barlinek'
+    | '/pomoc-drogowa-chojna'
     | '/pomoc-drogowa-cychry'
     | '/pomoc-drogowa-debno'
+    | '/pomoc-drogowa-gorzow-wielkopolski'
     | '/pomoc-drogowa-kostrzyn-nad-odra'
+    | '/pomoc-drogowa-mieszkowice-boleszkowice'
+    | '/pomoc-drogowa-moryn-cedynia-osinow-dolny'
+    | '/pomoc-drogowa-mysliborz'
+    | '/pomoc-drogowa-niemcy-a12-a10'
+    | '/pomoc-drogowa-pyrzyce-lipiany'
+    | '/pomoc-drogowa-rzepin-osno-lubuskie'
+    | '/pomoc-drogowa-slubice-swiecko'
+    | '/pomoc-drogowa-witnica'
     | '/regulamin'
+    | '/serwis-mobilny-tir'
     | '/sitemap.xml'
+    | '/transport-maszyn-i-lodzi'
+    | '/warsztat-mechaniczny-cychry'
+    | '/wyciaganie-z-rowu'
+    | '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
+    | '/poradnik/$slug'
+    | '/poradnik'
   id:
     | '__root__'
     | '/'
+    | '/awaryjne-odpalanie-dowoz-paliwa'
+    | '/cennik'
+    | '/feed.xml'
     | '/holowanie-laweta'
+    | '/holowanie-z-oc-sprawcy'
+    | '/kontakt'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/mobilna-wulkanizacja'
+    | '/o-nas'
+    | '/obszar-dzialania'
     | '/polityka-prywatnosci'
+    | '/pomoc-drogowa-autostrada-a2'
     | '/pomoc-drogowa-autostrada-s3'
+    | '/pomoc-drogowa-barlinek'
+    | '/pomoc-drogowa-chojna'
     | '/pomoc-drogowa-cychry'
     | '/pomoc-drogowa-debno'
+    | '/pomoc-drogowa-gorzow-wielkopolski'
     | '/pomoc-drogowa-kostrzyn-nad-odra'
+    | '/pomoc-drogowa-mieszkowice-boleszkowice'
+    | '/pomoc-drogowa-moryn-cedynia-osinow-dolny'
+    | '/pomoc-drogowa-mysliborz'
+    | '/pomoc-drogowa-niemcy-a12-a10'
+    | '/pomoc-drogowa-pyrzyce-lipiany'
+    | '/pomoc-drogowa-rzepin-osno-lubuskie'
+    | '/pomoc-drogowa-slubice-swiecko'
+    | '/pomoc-drogowa-witnica'
     | '/regulamin'
+    | '/serwis-mobilny-tir'
     | '/sitemap.xml'
+    | '/transport-maszyn-i-lodzi'
+    | '/warsztat-mechaniczny-cychry'
+    | '/wyciaganie-z-rowu'
+    | '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
+    | '/poradnik/$slug'
+    | '/poradnik/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AwaryjneOdpalanieDowozPaliwaRoute: typeof AwaryjneOdpalanieDowozPaliwaRoute
+  CennikRoute: typeof CennikRoute
+  FeedDotxmlRoute: typeof FeedDotxmlRoute
   HolowanieLawetaRoute: typeof HolowanieLawetaRoute
+  HolowanieZOcSprawcyRoute: typeof HolowanieZOcSprawcyRoute
+  KontaktRoute: typeof KontaktRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   MobilnaWulkanizacjaRoute: typeof MobilnaWulkanizacjaRoute
+  ONasRoute: typeof ONasRoute
+  ObszarDzialaniaRoute: typeof ObszarDzialaniaRoute
   PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
+  PomocDrogowaAutostradaA2Route: typeof PomocDrogowaAutostradaA2Route
   PomocDrogowaAutostradaS3Route: typeof PomocDrogowaAutostradaS3Route
+  PomocDrogowaBarlinekRoute: typeof PomocDrogowaBarlinekRoute
+  PomocDrogowaChojnaRoute: typeof PomocDrogowaChojnaRoute
   PomocDrogowaCychryRoute: typeof PomocDrogowaCychryRoute
   PomocDrogowaDebnoRoute: typeof PomocDrogowaDebnoRoute
+  PomocDrogowaGorzowWielkopolskiRoute: typeof PomocDrogowaGorzowWielkopolskiRoute
   PomocDrogowaKostrzynNadOdraRoute: typeof PomocDrogowaKostrzynNadOdraRoute
+  PomocDrogowaMieszkowiceBoleszkowiceRoute: typeof PomocDrogowaMieszkowiceBoleszkowiceRoute
+  PomocDrogowaMorynCedyniaOsinowDolnyRoute: typeof PomocDrogowaMorynCedyniaOsinowDolnyRoute
+  PomocDrogowaMysliborzRoute: typeof PomocDrogowaMysliborzRoute
+  PomocDrogowaNiemcyA12A10Route: typeof PomocDrogowaNiemcyA12A10Route
+  PomocDrogowaPyrzyceLipianyRoute: typeof PomocDrogowaPyrzyceLipianyRoute
+  PomocDrogowaRzepinOsnoLubuskieRoute: typeof PomocDrogowaRzepinOsnoLubuskieRoute
+  PomocDrogowaSlubiceSwieckoRoute: typeof PomocDrogowaSlubiceSwieckoRoute
+  PomocDrogowaWitnicaRoute: typeof PomocDrogowaWitnicaRoute
   RegulaminRoute: typeof RegulaminRoute
+  SerwisMobilnyTirRoute: typeof SerwisMobilnyTirRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TransportMaszynILodziRoute: typeof TransportMaszynILodziRoute
+  WarsztatMechanicznyCychryRoute: typeof WarsztatMechanicznyCychryRoute
+  WyciaganieZRowuRoute: typeof WyciaganieZRowuRoute
+  DePannenhilfeKuestrinFrankfurtOderA12S3Route: typeof DePannenhilfeKuestrinFrankfurtOderA12S3Route
+  PoradnikSlugRoute: typeof PoradnikSlugRoute
+  PoradnikIndexRoute: typeof PoradnikIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -171,11 +546,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/awaryjne-odpalanie-dowoz-paliwa': {
+      id: '/awaryjne-odpalanie-dowoz-paliwa'
+      path: '/awaryjne-odpalanie-dowoz-paliwa'
+      fullPath: '/awaryjne-odpalanie-dowoz-paliwa'
+      preLoaderRoute: typeof AwaryjneOdpalanieDowozPaliwaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cennik': {
+      id: '/cennik'
+      path: '/cennik'
+      fullPath: '/cennik'
+      preLoaderRoute: typeof CennikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feed.xml': {
+      id: '/feed.xml'
+      path: '/feed.xml'
+      fullPath: '/feed.xml'
+      preLoaderRoute: typeof FeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/holowanie-laweta': {
       id: '/holowanie-laweta'
       path: '/holowanie-laweta'
       fullPath: '/holowanie-laweta'
       preLoaderRoute: typeof HolowanieLawetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/holowanie-z-oc-sprawcy': {
+      id: '/holowanie-z-oc-sprawcy'
+      path: '/holowanie-z-oc-sprawcy'
+      fullPath: '/holowanie-z-oc-sprawcy'
+      preLoaderRoute: typeof HolowanieZOcSprawcyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontakt': {
+      id: '/kontakt'
+      path: '/kontakt'
+      fullPath: '/kontakt'
+      preLoaderRoute: typeof KontaktRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mobilna-wulkanizacja': {
@@ -185,6 +609,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MobilnaWulkanizacjaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/o-nas': {
+      id: '/o-nas'
+      path: '/o-nas'
+      fullPath: '/o-nas'
+      preLoaderRoute: typeof ONasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obszar-dzialania': {
+      id: '/obszar-dzialania'
+      path: '/obszar-dzialania'
+      fullPath: '/obszar-dzialania'
+      preLoaderRoute: typeof ObszarDzialaniaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/polityka-prywatnosci': {
       id: '/polityka-prywatnosci'
       path: '/polityka-prywatnosci'
@@ -192,11 +630,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PolitykaPrywatnosciRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pomoc-drogowa-autostrada-a2': {
+      id: '/pomoc-drogowa-autostrada-a2'
+      path: '/pomoc-drogowa-autostrada-a2'
+      fullPath: '/pomoc-drogowa-autostrada-a2'
+      preLoaderRoute: typeof PomocDrogowaAutostradaA2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pomoc-drogowa-autostrada-s3': {
       id: '/pomoc-drogowa-autostrada-s3'
       path: '/pomoc-drogowa-autostrada-s3'
       fullPath: '/pomoc-drogowa-autostrada-s3'
       preLoaderRoute: typeof PomocDrogowaAutostradaS3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-barlinek': {
+      id: '/pomoc-drogowa-barlinek'
+      path: '/pomoc-drogowa-barlinek'
+      fullPath: '/pomoc-drogowa-barlinek'
+      preLoaderRoute: typeof PomocDrogowaBarlinekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-chojna': {
+      id: '/pomoc-drogowa-chojna'
+      path: '/pomoc-drogowa-chojna'
+      fullPath: '/pomoc-drogowa-chojna'
+      preLoaderRoute: typeof PomocDrogowaChojnaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pomoc-drogowa-cychry': {
@@ -213,11 +672,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PomocDrogowaDebnoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pomoc-drogowa-gorzow-wielkopolski': {
+      id: '/pomoc-drogowa-gorzow-wielkopolski'
+      path: '/pomoc-drogowa-gorzow-wielkopolski'
+      fullPath: '/pomoc-drogowa-gorzow-wielkopolski'
+      preLoaderRoute: typeof PomocDrogowaGorzowWielkopolskiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pomoc-drogowa-kostrzyn-nad-odra': {
       id: '/pomoc-drogowa-kostrzyn-nad-odra'
       path: '/pomoc-drogowa-kostrzyn-nad-odra'
       fullPath: '/pomoc-drogowa-kostrzyn-nad-odra'
       preLoaderRoute: typeof PomocDrogowaKostrzynNadOdraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-mieszkowice-boleszkowice': {
+      id: '/pomoc-drogowa-mieszkowice-boleszkowice'
+      path: '/pomoc-drogowa-mieszkowice-boleszkowice'
+      fullPath: '/pomoc-drogowa-mieszkowice-boleszkowice'
+      preLoaderRoute: typeof PomocDrogowaMieszkowiceBoleszkowiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-moryn-cedynia-osinow-dolny': {
+      id: '/pomoc-drogowa-moryn-cedynia-osinow-dolny'
+      path: '/pomoc-drogowa-moryn-cedynia-osinow-dolny'
+      fullPath: '/pomoc-drogowa-moryn-cedynia-osinow-dolny'
+      preLoaderRoute: typeof PomocDrogowaMorynCedyniaOsinowDolnyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-mysliborz': {
+      id: '/pomoc-drogowa-mysliborz'
+      path: '/pomoc-drogowa-mysliborz'
+      fullPath: '/pomoc-drogowa-mysliborz'
+      preLoaderRoute: typeof PomocDrogowaMysliborzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-niemcy-a12-a10': {
+      id: '/pomoc-drogowa-niemcy-a12-a10'
+      path: '/pomoc-drogowa-niemcy-a12-a10'
+      fullPath: '/pomoc-drogowa-niemcy-a12-a10'
+      preLoaderRoute: typeof PomocDrogowaNiemcyA12A10RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-pyrzyce-lipiany': {
+      id: '/pomoc-drogowa-pyrzyce-lipiany'
+      path: '/pomoc-drogowa-pyrzyce-lipiany'
+      fullPath: '/pomoc-drogowa-pyrzyce-lipiany'
+      preLoaderRoute: typeof PomocDrogowaPyrzyceLipianyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-rzepin-osno-lubuskie': {
+      id: '/pomoc-drogowa-rzepin-osno-lubuskie'
+      path: '/pomoc-drogowa-rzepin-osno-lubuskie'
+      fullPath: '/pomoc-drogowa-rzepin-osno-lubuskie'
+      preLoaderRoute: typeof PomocDrogowaRzepinOsnoLubuskieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-slubice-swiecko': {
+      id: '/pomoc-drogowa-slubice-swiecko'
+      path: '/pomoc-drogowa-slubice-swiecko'
+      fullPath: '/pomoc-drogowa-slubice-swiecko'
+      preLoaderRoute: typeof PomocDrogowaSlubiceSwieckoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomoc-drogowa-witnica': {
+      id: '/pomoc-drogowa-witnica'
+      path: '/pomoc-drogowa-witnica'
+      fullPath: '/pomoc-drogowa-witnica'
+      preLoaderRoute: typeof PomocDrogowaWitnicaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/regulamin': {
@@ -227,6 +749,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegulaminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/serwis-mobilny-tir': {
+      id: '/serwis-mobilny-tir'
+      path: '/serwis-mobilny-tir'
+      fullPath: '/serwis-mobilny-tir'
+      preLoaderRoute: typeof SerwisMobilnyTirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -234,20 +763,93 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/transport-maszyn-i-lodzi': {
+      id: '/transport-maszyn-i-lodzi'
+      path: '/transport-maszyn-i-lodzi'
+      fullPath: '/transport-maszyn-i-lodzi'
+      preLoaderRoute: typeof TransportMaszynILodziRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/warsztat-mechaniczny-cychry': {
+      id: '/warsztat-mechaniczny-cychry'
+      path: '/warsztat-mechaniczny-cychry'
+      fullPath: '/warsztat-mechaniczny-cychry'
+      preLoaderRoute: typeof WarsztatMechanicznyCychryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wyciaganie-z-rowu': {
+      id: '/wyciaganie-z-rowu'
+      path: '/wyciaganie-z-rowu'
+      fullPath: '/wyciaganie-z-rowu'
+      preLoaderRoute: typeof WyciaganieZRowuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3': {
+      id: '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
+      path: '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
+      fullPath: '/de/pannenhilfe-kuestrin-frankfurt-oder-a12-s3'
+      preLoaderRoute: typeof DePannenhilfeKuestrinFrankfurtOderA12S3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/poradnik/': {
+      id: '/poradnik/'
+      path: '/poradnik'
+      fullPath: '/poradnik/'
+      preLoaderRoute: typeof PoradnikIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/poradnik/$slug': {
+      id: '/poradnik/$slug'
+      path: '/poradnik/$slug'
+      fullPath: '/poradnik/$slug'
+      preLoaderRoute: typeof PoradnikSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AwaryjneOdpalanieDowozPaliwaRoute: AwaryjneOdpalanieDowozPaliwaRoute,
+  CennikRoute: CennikRoute,
+  FeedDotxmlRoute: FeedDotxmlRoute,
   HolowanieLawetaRoute: HolowanieLawetaRoute,
+  HolowanieZOcSprawcyRoute: HolowanieZOcSprawcyRoute,
+  KontaktRoute: KontaktRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   MobilnaWulkanizacjaRoute: MobilnaWulkanizacjaRoute,
+  ONasRoute: ONasRoute,
+  ObszarDzialaniaRoute: ObszarDzialaniaRoute,
   PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
+  PomocDrogowaAutostradaA2Route: PomocDrogowaAutostradaA2Route,
   PomocDrogowaAutostradaS3Route: PomocDrogowaAutostradaS3Route,
+  PomocDrogowaBarlinekRoute: PomocDrogowaBarlinekRoute,
+  PomocDrogowaChojnaRoute: PomocDrogowaChojnaRoute,
   PomocDrogowaCychryRoute: PomocDrogowaCychryRoute,
   PomocDrogowaDebnoRoute: PomocDrogowaDebnoRoute,
+  PomocDrogowaGorzowWielkopolskiRoute: PomocDrogowaGorzowWielkopolskiRoute,
   PomocDrogowaKostrzynNadOdraRoute: PomocDrogowaKostrzynNadOdraRoute,
+  PomocDrogowaMieszkowiceBoleszkowiceRoute:
+    PomocDrogowaMieszkowiceBoleszkowiceRoute,
+  PomocDrogowaMorynCedyniaOsinowDolnyRoute:
+    PomocDrogowaMorynCedyniaOsinowDolnyRoute,
+  PomocDrogowaMysliborzRoute: PomocDrogowaMysliborzRoute,
+  PomocDrogowaNiemcyA12A10Route: PomocDrogowaNiemcyA12A10Route,
+  PomocDrogowaPyrzyceLipianyRoute: PomocDrogowaPyrzyceLipianyRoute,
+  PomocDrogowaRzepinOsnoLubuskieRoute: PomocDrogowaRzepinOsnoLubuskieRoute,
+  PomocDrogowaSlubiceSwieckoRoute: PomocDrogowaSlubiceSwieckoRoute,
+  PomocDrogowaWitnicaRoute: PomocDrogowaWitnicaRoute,
   RegulaminRoute: RegulaminRoute,
+  SerwisMobilnyTirRoute: SerwisMobilnyTirRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TransportMaszynILodziRoute: TransportMaszynILodziRoute,
+  WarsztatMechanicznyCychryRoute: WarsztatMechanicznyCychryRoute,
+  WyciaganieZRowuRoute: WyciaganieZRowuRoute,
+  DePannenhilfeKuestrinFrankfurtOderA12S3Route:
+    DePannenhilfeKuestrinFrankfurtOderA12S3Route,
+  PoradnikSlugRoute: PoradnikSlugRoute,
+  PoradnikIndexRoute: PoradnikIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
